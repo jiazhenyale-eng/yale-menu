@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""
+耶鲁食堂硬菜雷达 —— 汇总 Yale Hospitality (Nutrislice) 各学院午餐/晚餐菜单，
+找出 鱼 / 虾·海鲜 / 牛 / 羊 在哪个学院、哪一天、午餐还是晚餐出现。
+
+只用 Python 标准库，无需安装任何包：
+    python3 yale_menu.py                  # 本周，生成 yale_menu_report.html 并在终端打印
+    python3 yale_menu.py --weeks 2        # 本周 + 下周
+    python3 yale_menu.py --date 2027-01-20
+    python3 yale_menu.py --today          # 终端里只看今天
+    python3 yale_menu.py --all            # 连常设菜（每天都有的汉堡等）也算上
+    python3 yale_menu.py --open           # 生成后直接用浏览器打开
+
+数据源（公开接口，网页版菜单背后用的就是它）：
+    https://yalehospitality.api.nutrislice.com/menu/api/...
+"""
+import argparse
+import concurrent.futures as cf
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.request
+import webbrowser
+from collections import defaultdict
+
+BASE = "https://yalehospitality.api.nutrislice.com/menu/api"
+MEALS = {"lunch": "午餐", "dinner": "晚餐"}
+
+# ---------------------------------------------------------------- 分类规则
+# (key, 中文名, 菜名正则, 配料正则)  —— 想加 "鸭" "猪" 之类直接在这里加一行
+CATS = [
+    ("fish", "鱼",
+     r"salmon|\bcod\b|tilapia|haddock|pollock|tuna|swordfish|trout|catfish|halibut|mahi|flounder"
+     r"|\bsole\b|snapper|branzino|\bbass\b|\bhake\b|arctic char|mackerel|sardine|\beel\b|unagi|\bfish\b",
+     r"salmon|\bcod\b|tilapia|haddock|pollock|tuna|swordfish|trout|catfish|halibut|mahi|flounder"
+     r"|\bsole\b|snapper|branzino|\bbass\b|\bhake\b|\bfish\b(?! sauce)"),
+    ("shrimp", "虾·海鲜",
+     r"shrimp|prawn|scallop|\bcrab|lobster|\bclams?\b|mussel|calamari|squid|octopus|seafood",
+     r"shrimp|prawn|scallop|\bcrab|lobster|\bclams?\b|mussel|calamari|squid|octopus"),
+    ("beef", "牛",
+     r"\bbeef|steak|brisket|short ?rib|sirloin|rib ?eye|flank|skirt|tenderloin|pot roast|stroganoff"
+     r"|bulgogi|lomo saltado|birria|carne asada|barbacoa|pastrami|corned|machaca|ropa vieja"
+     r"|bolognese|picadillo|galbi|kalbi|bistec",
+     r"\bbeef\b(?! (base|broth|stock|bouillon|bone|gelatin))"),
+    ("lamb", "羊",
+     r"\blamb\b|mutton|\bgoat\b|gyro",
+     r"\blamb\b|mutton|\bgoat\b"),
+]
+# 名字里有这些词 = 素食替代品，不算
+EXCLUDE = re.compile(
+    r"plant[- ]?spired|plant[- ]based|meatless|\bvegan\b|vegetarian|impossible|\bbeyond\b"
+    r"|gardein|morningstar|\bnot[- ]|soy[- ]chorizo|fishless|\bfaux\b", re.I)
+# 名字看不出肉类、需要看配料的菜（离线模式下标为"待确认"）
+AMBIG = re.compile(r"shep+h?[ae]rd|cottage pie|meatball|meatloaf|burger|kofta|kebab|kabob|"
+                   r"\bribs?\b|empanada|lasagna|\bragu\b|shawarma|gyro", re.I)
+# 名字里已经写明是别的肉/素菜，就不算"待确认"
+OTHER = re.compile(r"chicken|turkey|pork|tofu|jackfruit|mushroom|lentil|\bbean|veg|\begg|tempeh|"
+                   r"seitan|falafel|cauliflower|eggplant|cheese\b(?!steak)", re.I)
+# 这些档口是每天都有的常设区，默认不算
+SIDE_STATION = re.compile(r"additional|accompan|condiment|salad|dessert|beverage|bread|deli|"
+                          r"daily|toppings|sauces", re.I)
+
+CAT_RE = [(k, n, re.compile(a, re.I), re.compile(b, re.I)) for k, n, a, b in CATS]
+
+
+def top_ingredients(text, n=2):
+    """'Beef Patty Ground (Grass-Fed Beef), Bread Bun (...)' -> ['Beef Patty Ground', 'Bread Bun']"""
+    if not text:
+        return []
+    prev = None
+    while prev != text:                      # 去掉（可能嵌套的）括号
+        prev, text = text, re.sub(r"\([^()]*\)", "", text)
+    return [p.strip() for p in text.split(",") if p.strip()][:n]
+
+
+def classify(name, ingredients=None, icons=()):
+    """返回 (类别列表, 依据)。依据: 'name' / 'ingredients' / 'unknown'"""
+    if EXCLUDE.search(name) or {"vegan", "vegetarian"} & set(icons):
+        return [], None
+    cats = [k for k, _, rn, _ in CAT_RE if rn.search(name)]
+    if cats:
+        return cats, "name"
+    if ingredients is not None:
+        # 配料名形如 "Sauce Fish" "Base Beef"：调味料/高汤不算
+        top = " | ".join(i for i in top_ingredients(ingredients, 3)
+                         if not re.match(r"(sauce|base|spice|stock|broth|seasoning|oil|dressing|paste|"
+                                         r"bouillon|marinade|glaze|dip|soup base)\b", i, re.I)
+                         and not re.search(r"\b(base|broth|stock|bouillon|sauce)\b", i, re.I))
+        cats = [k for k, _, _, ri in CAT_RE if ri.search(top)]
+        return (cats, "ingredients") if cats else ([], None)
+    if AMBIG.search(name) and not OTHER.search(name):
+        return ["unknown"], "unknown"
+    return [], None
+
+
+# ---------------------------------------------------------------- 抓数据
+def get(path):
+    req = urllib.request.Request(BASE + path, headers={"User-Agent": "yale-menu-radar/1.0",
+                                                      "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.load(r)
+
+
+def fetch_schools():
+    out = []
+    for s in get("/schools/"):
+        meals = [m["slug"] for m in s.get("active_menu_types", []) if m["slug"] in MEALS]
+        if meals:
+            out.append({"slug": s["slug"], "name": s["name"], "meals": meals})
+    return out
+
+
+def parse_full_week(js):
+    """完整周菜单 -> [{date, name, station, ingredients, icons}]"""
+    rows = []
+    for day in js.get("days", []):
+        station = ""
+        for it in day.get("menu_items", []):
+            if it.get("is_station_header") or it.get("is_section_title"):
+                station = (it.get("text") or "").strip()
+                continue
+            f = it.get("food")
+            if not f or not f.get("name"):
+                continue
+            icons = [i.get("slug") for i in (f.get("icons") or {}).get("food_icons", [])]
+            rows.append({"date": day["date"], "name": f["name"].strip(), "station": station,
+                         "ingredients": f.get("ingredients") or "", "icons": icons})
+    return rows
+
+
+def fetch_one(school, meal, day):
+    y, m, d = day.year, day.month, day.day
+    digest, full, err = [], [], None
+    try:
+        digest = get(f"/weeks/digest/school/{school['slug']}/menu-type/{meal}/date/{y}/{m:02d}/{d:02d}")
+    except Exception as e:
+        err = f"digest: {e}"
+    try:
+        full = parse_full_week(get(f"/weeks/school/{school['slug']}/menu-type/{meal}/{y}/{m:02d}/{d:02d}/"))
+    except Exception as e:
+        err = (err + "; " if err else "") + f"full: {e}"
+    return school, meal, digest, full, err
+
+
+def build_records(results, include_all=False):
+    """results: [(school, meal, digest, full)] -> 记录列表"""
+    recs, seen = [], set()
+    for school, meal, digest, full in results:
+        mains = {(d["date"], n) for d in digest for n in d.get("menu_items", [])}
+        if full:
+            # 同一档口同一道菜出现 >=4 天 = 常设菜
+            cnt = defaultdict(set)
+            for r in full:
+                cnt[(r["station"], r["name"])].add(r["date"])
+            for r in full:
+                staple = len(cnt[(r["station"], r["name"])]) >= 4 or bool(SIDE_STATION.search(r["station"]))
+                if staple and not include_all:
+                    continue
+                cats, src = classify(r["name"], r["ingredients"], r["icons"])
+                if cats:
+                    recs.append(dict(date=r["date"], meal=meal, school=school["slug"],
+                                     school_name=school["name"], dish=r["name"], cats=cats, src=src,
+                                     main=(r["date"], r["name"]) in mains, staple=staple,
+                                     ing=" | ".join(top_ingredients(r["ingredients"], 3))))
+        else:  # 只有摘要（离线/接口失败）
+            for d in digest:
+                for n in d.get("menu_items", []):
+                    cats, src = classify(n)
+                    if cats:
+                        recs.append(dict(date=d["date"], meal=meal, school=school["slug"],
+                                         school_name=school["name"], dish=n, cats=cats, src=src,
+                                         main=True, staple=False, ing=""))
+    out = []
+    for r in recs:  # 去重
+        k = (r["date"], r["meal"], r["school"], r["dish"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    out.sort(key=lambda r: (r["date"], r["meal"] != "lunch", r["dish"], r["school_name"]))
+    return out
+
+
+# ---------------------------------------------------------------- 输出
+def clean_dish(n):
+    return re.sub(r"\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$", "", re.sub(r"^(ESM|FM|BranSay|Bransay)\s+", "", n)).strip()
+
+
+def print_console(recs, only_date=None):
+    names = {k: n for k, n, *_ in CATS} | {"unknown": "待确认"}
+    groups = defaultdict(list)
+    for r in recs:
+        if only_date and r["date"] != only_date:
+            continue
+        groups[(r["date"], r["meal"], clean_dish(r["dish"]), "/".join(names[c] for c in r["cats"]))].append(
+            r["school_name"].replace(" College", ""))
+    if not groups:
+        print("没有找到鱼/虾/牛/羊。")
+        return
+    last = None
+    for (d, meal, dish, cat), schools in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1] != "lunch")):
+        if (d, meal) != last:
+            wd = "一二三四五六日"[dt.date.fromisoformat(d).weekday()]
+            print(f"\n== {d} 周{wd} {MEALS[meal]} ==")
+            last = (d, meal)
+        print(f"  [{cat}] {dish}  —  {', '.join(sorted(set(schools)))}")
+    print()
+    for k, n, *_ in CATS:
+        l = sum(1 for r in recs if k in r["cats"] and r["meal"] == "lunch")
+        d = sum(1 for r in recs if k in r["cats"] and r["meal"] == "dinner")
+        print(f"{n}: 午餐 {l} 次 · 晚餐 {d} 次 (按 学院×餐次 计)")
+
+
+def render_html(recs, meta):
+    payload = json.dumps({"recs": recs, "meta": meta,
+                          "cats": [{"key": k, "name": n} for k, n, *_ in CATS] + [{"key": "unknown", "name": "待确认"}]},
+                         ensure_ascii=False).replace("</", "<\\/")
+    return TEMPLATE.replace("/*__DATA__*/null", payload)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="耶鲁食堂硬菜雷达")
+    ap.add_argument("--date", help="哪一周（任一天，YYYY-MM-DD），默认今天")
+    ap.add_argument("--weeks", type=int, default=1, help="抓几周，默认 1")
+    ap.add_argument("--out", default="yale_menu_report.html")
+    ap.add_argument("--all", action="store_true", help="包含常设菜/配菜档口")
+    ap.add_argument("--today", action="store_true", help="终端只打印今天")
+    ap.add_argument("--open", action="store_true", help="生成后用浏览器打开")
+    ap.add_argument("--offline", help="用保存好的 JSON（调试用）")
+    ap.add_argument("--json", help="另存原始结果为 JSON")
+    a = ap.parse_args()
+
+    base = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
+    results = []
+    if a.offline:
+        js = json.load(open(a.offline, encoding="utf-8"))
+        for s in js["schools"]:
+            for meal, digest in s["meals"].items():
+                results.append((s, meal, digest, s.get("full", {}).get(meal, [])))
+        source = "offline"
+    else:
+        print("读取学院列表…", file=sys.stderr)
+        schools = fetch_schools()
+        jobs = [(s, m, base + dt.timedelta(weeks=w)) for w in range(a.weeks) for s in schools for m in s["meals"]]
+        print(f"抓取 {len(schools)} 个餐厅 × 午/晚餐 × {a.weeks} 周 = {len(jobs)} 份菜单…", file=sys.stderr)
+        with cf.ThreadPoolExecutor(8) as ex:
+            for i, (s, m, dg, fu, err) in enumerate(ex.map(lambda j: fetch_one(*j), jobs), 1):
+                if err:
+                    print(f"  ! {s['name']} {m}: {err}", file=sys.stderr)
+                results.append((s, m, dg, fu))
+        source = "live"
+
+    recs = build_records(results, a.all)
+    dates = sorted({d["date"] for _, _, dg, fu in results for d in (dg or fu)})
+    meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "source": source,
+            "today": dt.date.today().isoformat(), "dates": dates,
+            "schools": sorted({s["name"] for s, *_ in results}), "include_all": a.all}
+    if a.json:
+        json.dump({"meta": meta, "recs": recs}, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(a.out, "w", encoding="utf-8") as f:
+        f.write(render_html(recs, meta))
+    print_console(recs, dt.date.today().isoformat() if a.today else None)
+    print(f"\n网页报告: {os.path.abspath(a.out)}", file=sys.stderr)
+    if a.open:
+        webbrowser.open("file://" + os.path.abspath(a.out))
+
+
+TEMPLATE = r'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>耶鲁食堂硬菜雷达</title>
+<meta name="claude:search" content="A weekly digest of Yale residential college dining menus that shows where and when fish, shrimp and seafood, beef and lamb dishes are served. Filter by protein, lunch or dinner, and college; see a day-by-day timeline and a college-by-day grid. Looks like a clean dining-hall timetable in Yale blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--ink:light-dark(#111,#e9edf2);--mut:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c35);--blue:#00356b;--band:light-dark(#00356b,#0a2a52);--card:light-dark(#f5f7fa,#151b23);
+--fish:light-dark(#1769aa,#5aa9e6);--shrimp:light-dark(#e2553d,#ff8a70);--beef:light-dark(#8e1b2c,#e0596d);--lamb:light-dark(#8a6d00,#e0bf4a);--unknown:light-dark(#7a7f87,#8d949e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","Archivo",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Archivo","Noto Sans SC",sans-serif;font-stretch:112%;margin:0;line-height:1.05}
+.scroll{overflow-x:auto}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:999px;cursor:pointer}
+:focus-visible{outline:3px solid var(--shrimp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:36px 0 30px}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+header .sub{opacity:.8;margin-top:10px;font-size:15px}
+#finding{font-size:clamp(19px,2.6vw,24px);font-weight:600;margin:22px 0 24px;max-width:900px;line-height:1.4}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.18)}
+#board .c{background:var(--band);padding:14px 16px}
+#board .n{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:17px;display:flex;gap:10px;align-items:center}
+#board .dot{width:12px;height:12px;border-radius:50%}
+#board .row{display:grid;grid-template-columns:3em minmax(0,1fr) 2.2em;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+#board .bar{height:12px;background:rgba(255,255,255,.12)}
+#board .bar i{display:block;height:100%}
+#board .v{font-family:Archivo;font-weight:800;font-size:20px;text-align:right}
+@media(max-width:720px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div class="wrap">
+  <h1>本周硬菜在哪儿</h1>
+  <div class="sub" id="sub"></div>
+  <p id="finding"></p>
+  <div id="board"></div>
+</div></header>
+
+<style>
+#ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+select{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+@media(min-width:900px){#ctl{position:sticky}}
+@media(max-width:899px){#ctl{position:static}.sep{display:none}}
+</style>
+<nav id="ctl"><div class="wrap">
+  <span id="catbtn"></span>
+  <span class="sep"></span>
+  <span id="mealbtn"></span>
+  <span class="sep"></span>
+  <select id="college" aria-label="学院"><option value="">全部学院</option></select>
+  <button class="chip" id="fromtoday" aria-pressed="false">只看今天起</button>
+</div></nav>
+
+<style>
+main.wrap{padding-top:36px;padding-bottom:10px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:0 24px;border-top:3px solid var(--ink);padding:16px 0 22px}
+.day.today{border-top-color:var(--shrimp)}
+.day.one{grid-template-columns:150px minmax(0,1fr)}
+.dh .d{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:40px;line-height:1}
+.dh .w{color:var(--mut);font-size:15px;margin-top:4px}
+.day.today .dh .w::after{content:" · 今天";color:var(--shrimp);font-weight:600}
+.meal h3{font-size:14px;color:var(--mut);font-weight:600;font-family:"Noto Sans SC";margin-bottom:8px}
+.dish{background:var(--card);padding:10px 12px;margin-bottom:8px}
+.dish .t{line-height:1.45}
+.tag{display:inline-flex;align-items:center;gap:4px;margin-right:8px;vertical-align:-4px;font-size:13px;font-weight:700;white-space:nowrap}
+.ic{display:inline-block;width:22px;height:22px;flex:none}.ic svg{width:100%;height:100%;display:block}.ic.big{width:30px;height:30px}.ic.cell{width:30px;height:30px;margin:1px}
+.dish b{font-weight:600}
+.dish .s{color:var(--mut);font-size:13.5px;margin-top:3px}
+.dish .s em{font-style:normal;color:var(--ink)}
+.none{color:var(--mut);font-size:14px;padding:10px 0}
+@media(max-width:720px){.day{grid-template-columns:minmax(0,1fr)}.dh{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}.meal{margin-bottom:10px}}
+</style>
+<main class="wrap">
+  <h2 style="font-size:30px;margin-bottom:18px">逐日 · 午餐 vs 晚餐</h2>
+  <div id="days"></div>
+</main>
+
+<style>
+#grid{padding-top:20px;padding-bottom:40px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+thead th{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
+tbody th{font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
+td.dn{border-left:1px solid var(--line)}
+.legend{color:var(--mut);font-size:14px;margin:6px 0 14px}
+</style>
+<section id="grid" class="wrap">
+  <h2 style="font-size:30px;margin-bottom:6px">按学院看</h2>
+  <p class="legend">每格的小头像是该学院当天这一餐出现的硬菜：鱼、虾、牛头、羊头；灰色问号是待确认。鼠标悬停看菜名。</p>
+  <div class="scroll"><table id="tbl"></table></div>
+</section>
+
+<style>
+footer.wrap{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;padding-top:18px;padding-bottom:40px}
+footer p{margin:4px 0;max-width:900px}
+</style>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+const DATA=/*__DATA__*/null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS=DATA.cats.filter(c=>c.key!=="unknown"||DATA.recs.some(r=>r.cats.includes("unknown")));
+const CN=Object.fromEntries(DATA.cats.map(c=>[c.key,c.name]));
+const MEAL={lunch:"午餐",dinner:"晚餐"};
+const WD="日一二三四五六";
+const short=n=>n.replace(/ College$/,"").replace(/^Charley's Place \(School of Management\)$/,"SOM Charley's");
+const clean=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const tday=(()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`})();
+const st={cats:new Set(CATS.map(c=>c.key)),meal:"all",college:"",fromToday:DATA.meta.dates.includes(tday)&&DATA.meta.dates.length>7};
+try{const s=JSON.parse(localStorage.getItem("yale-menu-filter")||"null");if(s){st.cats=new Set(s.cats.filter(k=>CN[k]));st.meal=s.meal||"all";st.college=s.college||"";}}catch(e){}
+const save=()=>{try{localStorage.setItem("yale-menu-filter",JSON.stringify({cats:[...st.cats],meal:st.meal,college:st.college}))}catch(e){}};
+const col=k=>`var(--${k})`;
+const ICON={
+fish:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 16l8-7v14z" fill="#2a6fb0"/><ellipse cx="14" cy="16" rx="11" ry="8" fill="#3d93dd"/><path d="M8 20q6 3 14-1" stroke="#9fd0f5" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 10q3 6 0 12" stroke="#2a6fb0" stroke-width="1.6" fill="none"/><circle cx="8.5" cy="14" r="2.6" fill="#fff"/><circle cx="8.2" cy="14" r="1.3" fill="#111"/></svg>`,
+shrimp:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 7q5-5 8-3M23 8q5-1 8 3" stroke="#d9462e" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M22 8C13 8 7 13 7 19c0 4 3 6 6 6" stroke="#f47c56" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M14 9.5l1.5 6M10 13l4 4M8 18.5l5 1" stroke="#d9462e" stroke-width="1.4" stroke-linecap="round"/><path d="M12 24l-6 6 1-8z" fill="#d9462e"/><circle cx="21.5" cy="7.5" r="1.7" fill="#111"/></svg>`,
+beef:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9Q4 5 6 1q1 4 5 6zM23 9q5-4 3-8q-1 4-5 6z" fill="#efe1c0"/><ellipse cx="5" cy="13" rx="4.5" ry="2.4" fill="#7a4a30"/><ellipse cx="27" cy="13" rx="4.5" ry="2.4" fill="#7a4a30"/><rect x="7" y="6" width="18" height="22" rx="9" fill="#8f5b3d"/><path d="M13 6h6l-1 8h-4z" fill="#fff"/><circle cx="12" cy="14" r="1.8" fill="#111"/><circle cx="20" cy="14" r="1.8" fill="#111"/><ellipse cx="16" cy="23" rx="8" ry="5.2" fill="#f3b3a2"/><ellipse cx="13" cy="23" rx="1.3" ry="1.8" fill="#8a3c2e"/><ellipse cx="19" cy="23" rx="1.3" ry="1.8" fill="#8a3c2e"/></svg>`,
+lamb:`<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#f6f0e2" stroke="#d6cbb2" stroke-width="1"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="6.5" r="5"/><circle cx="23" cy="9" r="5"/><circle cx="6.5" cy="15" r="4.5"/><circle cx="25.5" cy="15" r="4.5"/></g><ellipse cx="4.5" cy="17" rx="4" ry="2" fill="#4a3f3a"/><ellipse cx="27.5" cy="17" rx="4" ry="2" fill="#4a3f3a"/><ellipse cx="16" cy="19" rx="7" ry="9" fill="#4a3f3a"/><circle cx="16" cy="9" r="4" fill="#f6f0e2"/><circle cx="13" cy="17" r="1.9" fill="#fff"/><circle cx="19" cy="17" r="1.9" fill="#fff"/><circle cx="13" cy="17.4" r="1" fill="#111"/><circle cx="19" cy="17.4" r="1" fill="#111"/><path d="M14 24q2 1.6 4 0" stroke="#e8b4a8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
+unknown:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#9aa1aa"/><text x="16" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Arial,sans-serif">?</text></svg>`};
+const ic=(k,cls="ic")=>`<span class="${cls}" role="img" aria-label="${esc(CN[k])}">${ICON[k]||ICON.unknown}</span>`;
+
+
+/* header */
+const ds=DATA.meta.dates;
+const fmt=s=>{const d=pd(s);return `${d.getMonth()+1}月${d.getDate()}日`};
+$("#sub").textContent=ds.length?`${fmt(ds[0])} – ${fmt(ds[ds.length-1])} · ${DATA.meta.schools.length} 个餐厅 · 午餐和晚餐`:"没有菜单数据";
+const cnt=(k,m)=>DATA.recs.filter(r=>r.cats.includes(k)&&r.meal===m).length;
+const real=CATS.filter(c=>c.key!=="unknown");
+const max=Math.max(1,...real.flatMap(c=>[cnt(c.key,"lunch"),cnt(c.key,"dinner")]));
+$("#board").innerHTML=real.map(c=>`<div class="c"><div class="n">${ic(c.key,"ic big")}${esc(c.name)}</div>${["lunch","dinner"].map(m=>`<div class="row"><span>${MEAL[m]}</span><span class="bar"><i style="width:${cnt(c.key,m)/max*100}%;background:${col(c.key)}"></i></span><span class="v">${cnt(c.key,m)}</span></div>`).join("")}</div>`).join("");
+{
+  const parts=real.map(c=>{const l=cnt(c.key,"lunch"),d=cnt(c.key,"dinner");if(!l&&!d)return `本周没有${c.name}`;if(d>=2*l)return `${c.name}主要在晚餐`;if(l>=2*d)return `${c.name}主要在午餐`;return `${c.name}午晚都有`;});
+  $("#finding").textContent=parts.join("，")+"。数字是“学院 × 餐次”出现的次数。";
+}
+
+/* controls */
+$("#catbtn").innerHTML=CATS.map(c=>`<button class="chip" data-c="${c.key}" aria-pressed="${st.cats.has(c.key)}">${ic(c.key)}${esc(c.name)}</button>`).join(" ");
+$("#mealbtn").innerHTML=[["all","全部"],["lunch","午餐"],["dinner","晚餐"]].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${st.meal===k}">${n}</button>`).join(" ");
+const sel=$("#college");
+DATA.meta.schools.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=short(n);sel.appendChild(o)});
+sel.value=st.college;
+if(!ds.includes(tday))$("#fromtoday").hidden=true;
+
+function vis(r){return r.cats.some(k=>st.cats.has(k))&&(st.meal==="all"||r.meal===st.meal)&&(!st.college||r.school_name===st.college)&&(!st.fromToday||r.date>=tday)}
+
+function render(){
+  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",st.cats.has(b.dataset.c)));
+  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",st.meal===b.dataset.m));
+  $("#fromtoday").setAttribute("aria-pressed",st.fromToday);
+  const recs=DATA.recs.filter(vis);
+  const meals=st.meal==="all"?["lunch","dinner"]:[st.meal];
+  const days=ds.filter(d=>!st.fromToday||d>=tday);
+  $("#days").innerHTML=days.map(d=>{
+    const dt=pd(d);
+    const cols=meals.map(m=>{
+      const g=new Map();
+      recs.filter(r=>r.date===d&&r.meal===m).forEach(r=>{const k=clean(r.dish);if(!g.has(k))g.set(k,{cats:r.cats,s:new Set(),src:r.src,ing:r.ing});g.get(k).s.add(r.school_name)});
+      const items=[...g.entries()].sort((a,b)=>b[1].s.size-a[1].s.size);
+      return `<div class="meal"><h3>${MEAL[m]}</h3>${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc("主要配料："+v.ing)}"`:""}><div class="t">${v.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(n)}</b></div><div class="s">${v.s.size===DATA.meta.schools.length?"<em>全部学院</em>":[...v.s].sort().map(s=>esc(short(s))).join(" · ")}${v.src==="ingredients"?" · 按配料识别":""}</div></div>`).join(""):`<div class="none">—</div>`}</div>`;
+    }).join("");
+    return `<div class="day${d===tday?" today":""}${meals.length<2?" one":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div>${cols}</div>`;
+  }).join("")||`<p class="none">没有符合条件的菜。</p>`;
+
+  /* grid */
+  const schools=st.college?[st.college]:DATA.meta.schools;
+  const head=`<thead><tr><th>学院</th>${days.map(d=>meals.map((m,i)=>`<th class="${i?"":"dn"}">${pd(d).getMonth()+1}/${pd(d).getDate()} ${MEAL[m][0]}</th>`).join("")).join("")}</tr></thead>`;
+  const body=schools.map(s=>`<tr><th>${esc(short(s))}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
+  $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
+  save();
+}
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-c]"),m=e.target.closest("[data-m]");
+  if(c){const k=c.dataset.c;if(st.cats.has(k)&&st.cats.size>1)st.cats.delete(k);else st.cats.add(k);render()}
+  if(m){st.meal=m.dataset.m;render()}
+  if(e.target.closest("#fromtoday")){st.fromToday=!st.fromToday;render()}
+});
+sel.addEventListener("change",()=>{st.college=sel.value;render()});
+
+$("#foot").innerHTML=`<p>数据来自 Yale Hospitality 的 Nutrislice 菜单接口，生成于 ${esc(DATA.meta.generated)}${DATA.meta.source==="offline"?"（本页只用了每餐的主菜摘要，没有读配料）":""}。</p><p>判断方法：先看菜名里的关键词（salmon、shrimp、beef、lamb 等），菜名看不出来时再看排在最前面的两种配料；名字带 vegan、meatless、plant-spired、Impossible、Gardein 之类的素食替代品不算${DATA.meta.include_all?"":"；每天都有的常设菜（比如汉堡档口）默认不算"}。“待确认”是名字看不出用什么肉的菜（如 Shepherd's Pie、汉堡），用脚本实时抓取时会按配料自动归类。</p><p>食堂可能临时换菜，以现场为准。</p>`;
+
+render();
+addEventListener("claude:export",e=>e.detail.setRows("#tbl",DATA.recs.filter(vis).map(r=>({日期:r.date,餐次:MEAL[r.meal],学院:short(r.school_name),菜:clean(r.dish),类别:r.cats.map(k=>CN[k]).join("/")}))));
+}
+</script>
+</body>
+</html>
+'''
+
+if __name__ == "__main__":
+    main()
