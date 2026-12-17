@@ -323,7 +323,10 @@ def fetch_yaleconnect():
         desc = strip_html(e.get("DESCRIPTION", ("", []))[0])
         cats = e.get("CATEGORIES", ("", []))[0]
         text = f"{title}\n{cats}\n{desc}"
-        out.append(dict(title=title, start=st, end=en, where=e.get("LOCATION", ("", []))[0].strip(),
+        where = e.get("LOCATION", ("", []))[0].strip()
+        if re.search(r"sign in", where, re.I):
+            where = "登录 YaleConnect 查看地点"
+        out.append(dict(title=title, start=st, end=en, where=where,
                         url=e.get("URL", ("", []))[0].strip(), text=text, src="YaleConnect",
                         paid=bool(PAID.search(text))))
     return out
