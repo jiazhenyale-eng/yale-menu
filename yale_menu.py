@@ -312,7 +312,17 @@ def fetch_yaleconnect():
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read().decode("utf-8", "replace")
     out = []
-    for e in parse_ics(raw):
+    parsed = parse_ics(raw)
+    keys = defaultdict(int)
+    for e in parsed:
+        for k in e:
+            keys[k] += 1
+    print("  [debug] ICS 字段:", dict(keys), file=sys.stderr)
+    for e in parsed:
+        if food_hit(e.get("SUMMARY", ("", []))[0] + "\n" + strip_html(e.get("DESCRIPTION", ("", []))[0])) and "DTSTART" in e and e["DTSTART"][0] >= "20261217":
+            print("  [debug]", {k: (v[0][:160], v[1]) for k, v in e.items() if k != "DESCRIPTION"}, file=sys.stderr)
+            print("  [debug] DESC:", e.get("DESCRIPTION", ("", []))[0][:400].replace("\n", " | "), file=sys.stderr)
+    for e in parsed:
         if "DTSTART" not in e:
             continue
         st = ics_time(e["DTSTART"])
