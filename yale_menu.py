@@ -81,6 +81,9 @@ def classify(name, ingredients=None, icons=()):
     if EXCLUDE.search(name) or {"vegan", "vegetarian"} & set(icons):
         return [], None
     cats = [k for k, _, rn, _ in CAT_RE if rn.search(name)]
+    # "Chicken Cheese Steak" 之类：写明是鸡/火鸡、又没写 beef，就不算牛
+    if "beef" in cats and re.search(r"chicken|turkey", name, re.I) and not re.search(r"\bbeef", name, re.I):
+        cats.remove("beef")
     if cats:
         return cats, "name"
     if ingredients is not None:
