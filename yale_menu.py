@@ -204,6 +204,15 @@ NOT_FOOD = re.compile(r"potluck|bring (your own|a dish|food|snacks)|food drive|f
 PAID = re.compile(r"\$\s?\d|tickets? (are|cost)|admission (is )?\$", re.I)
 
 
+RESTRICT = re.compile(r"members?[- ]only|invitation only|by invitation|invite[- ]only|only open to|open only to|"
+                      r"exclusively for|restricted to|for women|women and gender|gender minorit|womxn|"
+                      r"first[- ]gen|bipoc|lgbtq|queer|affinity group|\bfor (?:\w+ ){0,3}students only|"
+                      r"students only", re.I)
+AUD_TAG = re.compile(r"student|postdoc|faculty|staff|class of|first[- ]year|graduate|undergrad|alumni|women|gender|"
+                     r"first[- ]gen|low[- ]income|transfer|eli whitney|members|residents|fellows|trainees|"
+                     r"medical|nursing|law|divinity|management|public health|engineering|phd|masters?", re.I)
+
+
 def ny_now():
     try:
         from zoneinfo import ZoneInfo
@@ -258,7 +267,11 @@ def fetch_localist(days=8):
                 st = dt.datetime.fromisoformat(i["start"])
                 en = dt.datetime.fromisoformat(i["end"]) if i.get("end") else None
                 where = " · ".join(x for x in [e.get("location_name"), e.get("room_number")] if x)
+                host = " / ".join(g.get("name", "") for g in (e.get("groups") or []) if g.get("name"))
+                aud = [a.get("name", "") for a in ((e.get("filters") or {}).get("event_audience") or [])]
+                audience = "对公众开放" if "General Public" in aud else "、".join(aud)
                 out.append(dict(title=e.get("title", "").strip(), start=to_ny(st), end=to_ny(en) if en else None,
+                                host=host, audience=audience,
                                 where=where, url=e.get("localist_url") or "", text=text, src="Yale Events",
                                 paid=bool(e.get("ticket_cost")) or bool(PAID.search(text))))
         page = (js.get("page") or {}).get("next_page")
@@ -285,8 +298,19 @@ def parse_ics(raw):
                 evs.append(ev)
             ev = None
         elif ev is not None and ":" in ln:
-            k, v = ln.split(":", 1)
-            name, *params = k.split(";")
+            q, cut = False, -1
+            for idx, ch in enumerate(ln):
+                if ch == '"':
+                    q = not q
+                elif ch == ":" and not q:
+                    cut = idx
+                    break
+            if cut < 0:
+                continue
+            k, v = ln[:cut], ln[cut + 1:]
+            name, *params = re.split(r';(?=(?:[^"]*"[^"]*")*[^"]*$)', k)
+            if not re.fullmatch(r"[A-Z][A-Z0-9-]*", name.upper()):
+                continue
             v = v.replace("\\n", "\n").replace("\\N", "\n").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
             ev[name.upper()] = (v, params)
     return evs
@@ -313,15 +337,6 @@ def fetch_yaleconnect():
         raw = r.read().decode("utf-8", "replace")
     out = []
     parsed = parse_ics(raw)
-    keys = defaultdict(int)
-    for e in parsed:
-        for k in e:
-            keys[k] += 1
-    print("  [debug] ICS 字段:", dict(keys), file=sys.stderr)
-    for e in parsed:
-        if food_hit(e.get("SUMMARY", ("", []))[0] + "\n" + strip_html(e.get("DESCRIPTION", ("", []))[0])) and "DTSTART" in e and e["DTSTART"][0] >= "20261217":
-            print("  [debug]", {k: (v[0][:160], v[1]) for k, v in e.items() if k != "DESCRIPTION"}, file=sys.stderr)
-            print("  [debug] DESC:", e.get("DESCRIPTION", ("", []))[0][:400].replace("\n", " | "), file=sys.stderr)
     for e in parsed:
         if "DTSTART" not in e:
             continue
@@ -336,7 +351,12 @@ def fetch_yaleconnect():
         where = e.get("LOCATION", ("", []))[0].strip()
         if re.search(r"sign in", where, re.I):
             where = "登录 YaleConnect 查看地点"
-        out.append(dict(title=title, start=st, end=en, where=where,
+        org = e.get("ORGANIZER", ("", []))
+        host = next((p.split("=", 1)[1].strip('"') for p in org[1] if p.upper().startswith("CN=")), "")
+        m = re.search(r"intended audience\s*:\s*([^\n|]{3,120})", desc, re.I)
+        tags = [t.strip() for t in cats.split(",") if t.strip() and AUD_TAG.search(t)]
+        audience = m.group(1).strip() if m else "、".join(tags[:5])
+        out.append(dict(title=title, start=st, end=en, where=where, host=host, audience=audience,
                         url=e.get("URL", ("", []))[0].strip(), text=text, src="YaleConnect",
                         paid=bool(PAID.search(text))))
     return out
@@ -367,7 +387,9 @@ def find_food_events(days=7):
         seen.add(k)
         out.append(dict(date=e["start"].strftime("%Y-%m-%d"), start=e["start"].strftime("%H:%M"),
                         end=e["end"].strftime("%H:%M") if e["end"] else "", title=e["title"], where=e["where"],
-                        url=e["url"], word=hit[0], snippet=hit[1], src=e["src"], paid=e["paid"]))
+                        url=e["url"], word=hit[0], snippet=hit[1], src=e["src"], paid=e["paid"],
+                        host=e.get("host", ""), audience=e.get("audience", ""),
+                        limited=bool(RESTRICT.search(" ".join([e.get("host", ""), e.get("audience", ""), e["text"]])))))
     return out, errs
 
 # ---------------------------------------------------------------- 输出
@@ -469,7 +491,8 @@ def main():
     if events:
         print("\n== 有吃的活动 ==")
         for e in events:
-            print(f"  {e['date']} {e['start']}  {e['title']}  @ {e['where']}  [{e['word']}]  ({e['src']})")
+            print(f"  {e['date']} {e['start']}  {e['title']}  | 主办: {e['host']} | 面向: {e['audience']}"
+                  f"{' | 可能限定人群' if e['limited'] else ''}  [{e['word']}]  ({e['src']})")
     print(f"\n网页报告: {os.path.abspath(a.out)}", file=sys.stderr)
     if a.open:
         webbrowser.open("file://" + os.path.abspath(a.out))
@@ -586,6 +609,9 @@ td .cx{font-size:11px;font-weight:700;color:var(--mut);opacity:.75}
 .ev mark{background:#ffd54a;color:#1d1d1d;padding:0 3px;border-radius:3px}
 .ev .src{font-size:12px;color:var(--mut);margin-left:6px}
 .ev .paid{font-size:12px;color:var(--shrimp);font-weight:700;margin-left:6px}
+.ev .host{font-size:14px;margin-top:2px}.ev .host b{font-weight:700}
+.ev .aud{font-size:13px;color:var(--mut)}
+.ev .lim{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#8e1b2c;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 @media(max-width:720px){.fday{grid-template-columns:minmax(0,1fr)}.fday .dh{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}.ev{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="food" class="wrap">
@@ -703,11 +729,11 @@ function renderFood(){
   $("#foodh").innerHTML=`${ICON.food.replace("<svg",'<svg class="ic"')}Free food 雷达`;
   $("#foodh svg").style.cssText="width:40px;height:40px;vertical-align:-8px;margin-right:6px";
   if(!DATA.meta.events_ok&&!EVS.length){$("#foodsub").textContent="这一版没有读取活动日历（只在网站自动更新时读取）。";$("#foodlist").innerHTML="";$("#foodlink").textContent="";return}
-  $("#foodsub").textContent="从 Yale 官方活动日历和 YaleConnect 里找出介绍中写了提供食物的活动（free food、pizza、refreshments、lunch provided 等）。黄色是命中的原文，去之前点进去确认一下要不要报名、是否只对某些人开放。";
+  $("#foodsub").textContent="从 Yale 官方活动日历和 YaleConnect 里找出介绍中写了提供食物的活动（free food、pizza、refreshments、lunch provided 等）。每条都标了主办组织和面向人群；红色「可能限定人群」表示主办方或介绍里提到只面向特定群体（如某个院系、性别或身份），去之前先确认自己符不符合。黄色是写到食物的原文。";
   $("#foodlink").innerHTML=evs.length?`${ic("food")}未来 7 天有 ${evs.length} 场活动有吃的 ↓`:"";
   const days=[...new Set(evs.map(e=>e.date))].sort();
   const hl=(s,w)=>{const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+w.length))+"</mark>"+esc(s.slice(i+w.length))};
-  $("#foodlist").innerHTML=days.length?days.map(d=>{const dt=pd(d);return `<div class="fday${d===tday?" today":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div><div>${evs.filter(e=>e.date===d).map(e=>`<div class="ev"><div class="tm">${esc(e.start)}${e.end?"–"+esc(e.end):""}</div><div>${e.url&&/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}">${esc(e.title)}</a>`:`<b>${esc(e.title)}</b>`}<span class="src">${esc(e.src)}</span>${e.paid?`<span class="paid">可能收费</span>`:""}<div class="w">${esc(e.where||"地点见活动页")}</div><q>${hl(e.snippet,e.word)}</q></div></div>`).join("")}</div></div>`}).join(""):`<p class="none">未来 7 天的活动介绍里没找到提供食物的说明。假期期间活动会少很多。</p>`;
+  $("#foodlist").innerHTML=days.length?days.map(d=>{const dt=pd(d);return `<div class="fday${d===tday?" today":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div><div>${evs.filter(e=>e.date===d).map(e=>`<div class="ev"><div class="tm">${esc(e.start)}${e.end?"–"+esc(e.end):""}</div><div>${e.url&&/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}">${esc(e.title)}</a>`:`<b>${esc(e.title)}</b>`}<span class="src">${esc(e.src)}</span>${e.paid?`<span class="paid">可能收费</span>`:""}<div class="host">主办：<b>${esc(e.host||"未注明")}</b>${e.limited?`<span class="lim">可能限定人群</span>`:""}</div>${e.audience?`<div class="aud">面向：${esc(e.audience)}</div>`:""}<div class="w">${esc(e.where||"地点见活动页")}</div><q>${hl(e.snippet,e.word)}</q></div></div>`).join("")}</div></div>`}).join(""):`<p class="none">未来 7 天的活动介绍里没找到提供食物的说明。假期期间活动会少很多。</p>`;
 }
 
 document.addEventListener("click",e=>{
