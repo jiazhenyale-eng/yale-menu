@@ -661,7 +661,7 @@ header .sub{opacity:.8;margin-top:10px;font-size:15px}
 @media(max-width:720px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header><div class="wrap">
-  <h1>本周硬菜在哪儿</h1>
+  <h1 id="h1">本周硬菜在哪儿</h1>
   <div class="sub" id="sub"></div>
   <p id="finding"></p>
   <div id="board"></div>
@@ -685,7 +685,7 @@ select{border:2px solid var(--line);background:var(--bg);color:var(--ink);paddin
   <span id="mealbtn"></span>
   <span class="sep"></span>
   <select id="college" aria-label="学院"><option value="">全部学院</option></select>
-  <button class="chip" id="fromtoday" aria-pressed="false">只看今天起</button>
+  <span id="rangebtn"></span>
 </div></nav>
 
 <style>
@@ -830,7 +830,7 @@ const short=n=>n.replace(/ College$/,"").replace(/^Charley's Place \(School of M
 const clean=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const tday=(()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`})();
-const st={cats:new Set(CATS.map(c=>c.key)),meal:"all",college:"",fromToday:DATA.meta.dates.includes(tday)&&DATA.meta.dates.length>7};
+const st={cats:new Set(CATS.map(c=>c.key)),meal:"all",college:"",range:"week"};
 try{const s=JSON.parse(localStorage.getItem("yale-menu-filter")||"null");if(s){st.cats=new Set(s.cats.filter(k=>CN[k]));st.meal=s.meal||"all";st.college=s.college||"";}}catch(e){}
 const save=()=>{try{localStorage.setItem("yale-menu-filter",JSON.stringify({cats:[...st.cats],meal:st.meal,college:st.college}))}catch(e){}};
 const col=k=>`var(--${k})`;
@@ -847,14 +847,26 @@ const ic=(k,cls="ic")=>`<span class="${cls}" role="img" aria-label="${esc(CN[k]|
 /* header */
 const ds=DATA.meta.dates;
 const fmt=s=>{const d=pd(s);return `${d.getMonth()+1}月${d.getDate()}日`};
-$("#sub").textContent=ds.length?`${fmt(ds[0])} – ${fmt(ds[ds.length-1])} · ${DATA.meta.schools.length} 个餐厅 · 午餐和晚餐`:"没有菜单数据";
-const cnt=(k,m)=>DATA.recs.filter(r=>r.cats.includes(k)&&r.meal===m).length;
+const TMR=ds.find(d=>d>tday)||"";
+st.range=ds.includes(tday)?(new Date().getHours()>=20&&TMR?"tomorrow":"today"):"week";
+const inRange=d=>st.range==="today"?d===tday:st.range==="tomorrow"?d===TMR:d>=tday||!ds.some(x=>x>=tday);
 const real=CATS.filter(c=>c.key!=="unknown");
-const max=Math.max(1,...real.flatMap(c=>[cnt(c.key,"lunch"),cnt(c.key,"dinner")]));
-$("#board").innerHTML=real.map(c=>`<div class="c"><div class="n">${ic(c.key,"ic big")}${esc(c.name)}</div>${["lunch","dinner"].map(m=>`<div class="row"><span>${MEAL[m]}</span><span class="bar"><i style="width:${cnt(c.key,m)/max*100}%;background:${col(c.key)}"></i></span><span class="v">${cnt(c.key,m)}</span></div>`).join("")}</div>`).join("");
-{
-  const parts=real.map(c=>{const l=cnt(c.key,"lunch"),d=cnt(c.key,"dinner");if(!l&&!d)return `本周没有${c.name}`;if(d>=2*l)return `${c.name}主要在晚餐`;if(l>=2*d)return `${c.name}主要在午餐`;return `${c.name}午晚都有`;});
-  $("#finding").textContent=parts.join("，")+"。数字是“学院 × 餐次”出现的次数。";
+function renderHeader(){
+  const rs=DATA.recs.filter(r=>inRange(r.date));
+  const cnt=(k,m)=>rs.filter(r=>r.cats.includes(k)&&r.meal===m).length;
+  const max=Math.max(1,...real.flatMap(c=>[cnt(c.key,"lunch"),cnt(c.key,"dinner")]));
+  const dayName=st.range==="today"?"今天":st.range==="tomorrow"?"明天":"这几天";
+  $("#h1").textContent=`${dayName}硬菜在哪儿`;
+  const rangeTxt=st.range==="week"?(ds.length?`${fmt(ds.find(d=>inRange(d))||ds[0])} – ${fmt(ds[ds.length-1])}`:""):fmt(st.range==="today"?tday:TMR)+" 周"+WD[pd(st.range==="today"?tday:TMR).getDay()];
+  $("#sub").textContent=ds.length?`${rangeTxt} · ${DATA.meta.schools.length} 个餐厅 · 每小时自动更新（上次 ${DATA.meta.generated.slice(5)}）`:"没有菜单数据";
+  $("#board").innerHTML=real.map(c=>`<div class="c"><div class="n">${ic(c.key,"ic big")}${esc(c.name)}</div>${["lunch","dinner"].map(m=>`<div class="row"><span>${MEAL[m]}</span><span class="bar"><i style="width:${cnt(c.key,m)/max*100}%;background:${col(c.key)}"></i></span><span class="v">${cnt(c.key,m)}</span></div>`).join("")}</div>`).join("");
+  if(st.range==="week"){
+    const parts=real.map(c=>{const l=cnt(c.key,"lunch"),d=cnt(c.key,"dinner");if(!l&&!d)return `没有${c.name}`;if(d>=2*l)return `${c.name}主要在晚餐`;if(l>=2*d)return `${c.name}主要在午餐`;return `${c.name}午晚都有`;});
+    $("#finding").textContent=parts.join("，")+"。数字是“学院 × 餐次”出现的次数。";
+  }else{
+    const seg=["lunch","dinner"].map(m=>{const p=real.map(c=>{const n=new Set(rs.filter(r=>r.meal===m&&r.cats.includes(c.key)).map(r=>r.school_name)).size;return n?`${c.name} ${n} 家`:""}).filter(Boolean);return p.length?`${MEAL[m]}：${p.join("、")}`:`${MEAL[m]}没有硬菜`});
+    $("#finding").textContent=rs.length?`${dayName}${seg.join("；")}。下面按学院列出具体菜名。`:`${dayName}食堂没有鱼、虾、牛、羊（或者关门）。可以切到「未来 7 天」看看。`;
+  }
 }
 
 /* controls */
@@ -863,7 +875,6 @@ $("#mealbtn").innerHTML=[["all","全部"],["lunch","午餐"],["dinner","晚餐"]
 const sel=$("#college");
 DATA.meta.schools.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=short(n);sel.appendChild(o)});
 sel.value=st.college;
-if(!ds.includes(tday))$("#fromtoday").hidden=true;
 
 const FB=DATA.fb||{},FORM=DATA.form;
 const clean0=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
@@ -905,7 +916,7 @@ function renderRetail(){
   const R=(DATA.retail||[]);
   $("#retsub").textContent="Schwarzman Center（Commons / Ivy / Elm / The Well）和 Steep Café 的菜单大多每天一样，所以单独列出：「每天都有」是这段时间每个开门日都供应的，其余标出具体哪几天。Café Med、Café Law、McNay 等没有在线菜单（官网写的是到店看），暂时收录不了。";
   if(!R.length){$("#retlist").innerHTML=`<p class="none">这一版没有读取零售餐厅（只在网站自动更新时读取）。</p>`;return}
-  const days=new Set(ds.filter(d=>!st.fromToday||d>=tday));
+  const days=new Set(ds.filter(inRange));
   const fmtd=d=>{const x=pd(d);return `${x.getMonth()+1}/${x.getDate()} 周${WD[x.getDay()]}`};
   $("#retlist").innerHTML=R.map(o=>{
     const od=o.open_dates.filter(d=>days.has(d));
@@ -925,15 +936,16 @@ function renderRep(){
   $("#reptbl").innerHTML=`<thead><tr><th>学院</th>${cats.map(k=>`<th>${k==="other"?"其他":ic(k)+" "+esc(nm(k))}</th>`).join("")}</tr></thead><tbody>`+cols.map(c=>`<tr><th>${esc(short(c))}</th>${cats.map(k=>{const x=get(c,k);if(!x)return "<td></td>";const n=x.up+x.down,p=Math.round(x.up/n*100);return `<td class="r"><span class="bar" style="width:${Math.max(4,p*.5)}px;background:${p>=60?"#2e8b57":p>=40?"#c9a227":"#c0392b"}"></span>${p}% <span style="color:var(--mut);font-weight:400">(${n})</span></td>`}).join("")}</tr>`).join("")+"</tbody>";
 }
 
-function vis(r){return r.cats.some(k=>st.cats.has(k))&&(st.meal==="all"||r.meal===st.meal)&&(!st.college||r.school_name===st.college)&&(!st.fromToday||r.date>=tday)}
+function vis(r){return r.cats.some(k=>st.cats.has(k))&&(st.meal==="all"||r.meal===st.meal)&&(!st.college||r.school_name===st.college)&&inRange(r.date)}
 
 function render(){
   document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",st.cats.has(b.dataset.c)));
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",st.meal===b.dataset.m));
-  $("#fromtoday").setAttribute("aria-pressed",st.fromToday);
+  $("#rangebtn").innerHTML=[["today",`今天 ${pd(tday).getMonth()+1}/${pd(tday).getDate()}`],["tomorrow",TMR?`明天 ${pd(TMR).getMonth()+1}/${pd(TMR).getDate()}`:""],["week","未来 7 天"]].filter(([k,n])=>n&&(k==="week"||ds.includes(k==="today"?tday:TMR))).map(([k,n])=>`<button class="chip" data-r="${k}" aria-pressed="${st.range===k}">${n}</button>`).join(" ");
+  renderHeader();
   const recs=DATA.recs.filter(vis);
   const meals=st.meal==="all"?["lunch","dinner"]:[st.meal];
-  const days=ds.filter(d=>!st.fromToday||d>=tday);
+  const days=ds.filter(inRange);
   $("#days").innerHTML=days.map(d=>{
     const dt=pd(d);
     const cols=meals.map(m=>{
@@ -961,12 +973,12 @@ function render(){
 }
 
 function renderFood(){
-  const evs=EVS.filter(e=>!st.fromToday||e.date>=tday);
+  const evs=EVS.filter(e=>st.range==="week"||inRange(e.date));
   $("#foodh").innerHTML=`${ICON.food.replace("<svg",'<svg class="ic"')}Free food 雷达`;
   $("#foodh svg").style.cssText="width:40px;height:40px;vertical-align:-8px;margin-right:6px";
   if(!DATA.meta.events_ok&&!EVS.length){$("#foodsub").textContent="这一版没有读取活动日历（只在网站自动更新时读取）。";$("#foodlist").innerHTML="";$("#foodlink").textContent="";return}
   $("#foodsub").textContent="从 Yale 官方活动日历和 YaleConnect 里找出介绍中写了提供食物的活动（free food、pizza、refreshments、lunch provided 等）。每条都标了主办组织和面向人群；红色「可能限定人群」表示主办方或介绍里提到只面向特定群体（如某个院系、性别或身份），去之前先确认自己符不符合。黄色是写到食物的原文。";
-  $("#foodlink").innerHTML=evs.length?`${ic("food")}未来 7 天有 ${evs.length} 场活动有吃的 ↓`:"";
+  $("#foodlink").innerHTML=evs.length?`${ic("food")}${st.range==="today"?"今天":st.range==="tomorrow"?"明天":"未来 7 天"}有 ${evs.length} 场活动有吃的 ↓`:"";
   const days=[...new Set(evs.map(e=>e.date))].sort();
   const hl=(s,w)=>{const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+w.length))+"</mark>"+esc(s.slice(i+w.length))};
   $("#foodlist").innerHTML=days.length?days.map(d=>{const dt=pd(d);return `<div class="fday${d===tday?" today":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div><div>${evs.filter(e=>e.date===d).map(e=>`<div class="ev"><div class="tm">${esc(e.start)}${e.end?"–"+esc(e.end):""}</div><div>${e.url&&/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}">${esc(e.title)}</a>`:`<b>${esc(e.title)}</b>`}<span class="src">${esc(e.src)}</span>${e.paid?`<span class="paid">可能收费</span>`:""}<div class="host">主办：<b>${esc(e.host||"未注明")}</b>${e.limited?`<span class="lim">可能限定人群</span>`:""}</div>${e.audience?`<div class="aud">面向：${esc(e.audience)}</div>`:""}<div class="w">${esc(e.where||"地点见活动页")}</div><q>${hl(e.snippet,e.word)}</q></div></div>`).join("")}</div></div>`}).join(""):`<p class="none">未来 7 天的活动介绍里没找到提供食物的说明。假期期间活动会少很多。</p>`;
@@ -981,7 +993,7 @@ document.addEventListener("click",e=>{
   const c=e.target.closest("[data-c]"),m=e.target.closest("[data-m]");
   if(c){const k=c.dataset.c;if(st.cats.has(k)&&st.cats.size>1)st.cats.delete(k);else st.cats.add(k);render()}
   if(m){st.meal=m.dataset.m;render()}
-  if(e.target.closest("#fromtoday")){st.fromToday=!st.fromToday;render()}
+  const rb=e.target.closest("[data-r]");if(rb){st.range=rb.dataset.r;render()}
 });
 sel.addEventListener("change",()=>{st.college=sel.value;render()});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("#sheet").classList.remove("on")});
