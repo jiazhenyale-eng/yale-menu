@@ -108,11 +108,50 @@ def get(path):
 
 
 def fetch_schools():
-    out = []
+    """返回 (有午/晚餐的食堂, 零售餐厅的菜单)"""
+    halls, retail = [], []
     for s in get("/schools/"):
-        meals = [m["slug"] for m in s.get("active_menu_types", []) if m["slug"] in MEALS]
+        types = s.get("active_menu_types", [])
+        meals = [m["slug"] for m in types if m["slug"] in MEALS]
         if meals:
-            out.append({"slug": s["slug"], "name": s["name"], "meals": meals})
+            halls.append({"slug": s["slug"], "name": s["name"], "meals": meals})
+            continue
+        for m in types:
+            if m["slug"] in ("breakfast",):
+                continue
+            same_place = re.search(r"offering|available|all day|menu", m["name"], re.I)
+            outlet = s["name"] if same_place else f'{s["name"].replace(" Center", "")} · {m["name"]}'
+            retail.append({"slug": s["slug"], "menu": m["slug"], "outlet": outlet})
+    return halls, retail
+
+
+def fetch_retail_week(r, day):
+    try:
+        js = get(f"/weeks/school/{r['slug']}/menu-type/{r['menu']}/{day.year}/{day.month:02d}/{day.day:02d}/")
+        return r, parse_full_week(js), None
+    except Exception as e:
+        return r, [], str(e)
+
+
+def build_retail(rows_by_outlet, dates):
+    """{outlet: [rows]} -> [{outlet, open_dates, items:[{dish,cats,src,ing,dates}]}]"""
+    dates = set(dates)
+    out = []
+    for outlet, rows in sorted(rows_by_outlet.items()):
+        rows = [r for r in rows if r["date"] in dates]
+        open_dates = sorted({r["date"] for r in rows})
+        items = {}
+        for r in rows:
+            cats, src = classify(r["name"], r["ingredients"], r["icons"])
+            if not cats:
+                continue
+            it = items.setdefault(clean_dish(r["name"]), {"dish": clean_dish(r["name"]), "cats": cats, "src": src,
+                                                          "ing": " | ".join(top_ingredients(r["ingredients"], 3)),
+                                                          "dates": set()})
+            it["dates"].add(r["date"])
+        lst = [dict(v, dates=sorted(v["dates"])) for v in items.values()]
+        lst.sort(key=lambda v: (-len(v["dates"]), v["dish"]))
+        out.append({"outlet": outlet, "open_dates": open_dates, "items": lst})
     return out
 
 
@@ -478,8 +517,9 @@ def print_console(recs, only_date=None):
         print(f"{n}: 午餐 {l} 次 · 晚餐 {d} 次 (按 学院×餐次 计)")
 
 
-def render_html(recs, meta, events=None, fb=None, fbcol=None):
+def render_html(recs, meta, events=None, fb=None, fbcol=None, retail=None):
     payload = json.dumps({"recs": recs, "meta": meta, "events": events or [], "fb": fb or {}, "fbcol": fbcol or [],
+                          "retail": retail or [],
                           "form": {"post": FORM_POST, "fields": FORM_FIELDS},
                           "cats": [{"key": k, "name": n} for k, n, *_ in CATS] + [{"key": "unknown", "name": "待确认"}]},
                          ensure_ascii=False).replace("</", "<\\/")
@@ -501,6 +541,7 @@ def main():
 
     base = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     results = []
+    retail_rows = defaultdict(list)
     if a.offline:
         js = json.load(open(a.offline, encoding="utf-8"))
         for s in js["schools"]:
@@ -509,7 +550,7 @@ def main():
         source = "offline"
     else:
         print("读取学院列表…", file=sys.stderr)
-        schools = fetch_schools()
+        schools, retail_menus = fetch_schools()
         jobs = [(s, m, base + dt.timedelta(weeks=w)) for w in range(a.weeks) for s in schools for m in s["meals"]]
         print(f"抓取 {len(schools)} 个餐厅 × 午/晚餐 × {a.weeks} 周 = {len(jobs)} 份菜单…", file=sys.stderr)
         with cf.ThreadPoolExecutor(8) as ex:
@@ -517,6 +558,12 @@ def main():
                 if err:
                     print(f"  ! {s['name']} {m}: {err}", file=sys.stderr)
                 results.append((s, m, dg, fu))
+            rjobs = [(r, base + dt.timedelta(weeks=w)) for w in range(a.weeks) for r in retail_menus]
+            print(f"抓取零售餐厅 {len(retail_menus)} 份菜单 × {a.weeks} 周…", file=sys.stderr)
+            for r, rows, err in ex.map(lambda j: fetch_retail_week(*j), rjobs):
+                if err:
+                    print(f"  ! {r['outlet']}: {err}", file=sys.stderr)
+                retail_rows[r["outlet"]].extend(rows)
         source = "live"
 
     recs = build_records(results, a.all)
@@ -530,6 +577,7 @@ def main():
         for r in fu or []:
             dates.add(r["date"])
             open_keys.add(f'{r["date"]}|{m}|{s["name"]}')
+    retail = build_retail(retail_rows, dates) if retail_rows else []
     events, ev_errs = [], []
     if not a.offline and not a.no_events:
         print("在 Yale 活动日历和 YaleConnect 里找 free food…", file=sys.stderr)
@@ -552,8 +600,13 @@ def main():
             print(f"  ! 读取评价失败: {e}", file=sys.stderr)
     meta["fb_ok"] = bool(fb) or not a.offline
     with open(a.out, "w", encoding="utf-8") as f:
-        f.write(render_html(recs, meta, events, fb, fbcol))
+        f.write(render_html(recs, meta, events, fb, fbcol, retail))
     print_console(recs, dt.date.today().isoformat() if a.today else None)
+    for o in retail:
+        if o["items"]:
+            print(f"\n== 零售 {o['outlet']}（开门 {len(o['open_dates'])} 天）==")
+            for it in o["items"]:
+                print(f"  [{'/'.join(it['cats'])}] {it['dish']}  {'每天' if len(it['dates']) >= len(o['open_dates']) else ','.join(it['dates'])}")
     if events:
         print("\n== 有吃的活动 ==")
         for e in events:
@@ -681,6 +734,22 @@ td .cx{font-size:11px;font-weight:700;color:var(--mut);opacity:.75}
 </main>
 
 <style>
+#retail{padding-top:8px;padding-bottom:20px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rcard{background:var(--card);padding:14px 16px}
+.rcard h3{font-size:18px;margin:0 0 2px;font-family:"Noto Sans SC"}
+.rcard .rs{font-size:13px;color:var(--mut);margin-bottom:8px}
+.ri{padding:8px 0;border-top:1px solid var(--line)}
+.ri .when{font-size:12.5px;color:var(--mut);margin-top:2px}
+.ri .when b{color:var(--ink);font-weight:600}
+</style>
+<section id="retail" class="wrap">
+  <h2 style="font-size:30px;margin-bottom:6px">零售餐厅</h2>
+  <p class="legend" id="retsub"></p>
+  <div class="rgrid" id="retlist"></div>
+</section>
+
+<style>
 #food{padding-top:8px;padding-bottom:20px}
 #food h2 .ic{width:40px;height:40px;vertical-align:-8px;margin-right:6px}
 .fday{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;border-top:3px solid var(--ink);padding:14px 0 16px}
@@ -754,7 +823,7 @@ const CATS=DATA.cats.filter(c=>c.key!=="unknown"||DATA.recs.some(r=>r.cats.inclu
 const CN=Object.fromEntries(DATA.cats.map(c=>[c.key,c.name]));
 const OPEN=DATA.meta.open?new Set(DATA.meta.open):null;
 const EVS=DATA.events||[];
-const MEAL={lunch:"午餐",dinner:"晚餐"};
+const MEAL={lunch:"午餐",dinner:"晚餐",retail:"零售"};
 const WD="日一二三四五六";
 const short=n=>n.replace(/ College$/,"").replace(/^Charley's Place \(School of Management\)$/,"SOM Charley's");
 const clean=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
@@ -831,6 +900,20 @@ async function submitSheet(){
   }catch(e){toast("提交失败，检查一下网络再试")}
   $("#shgo").disabled=false;
 }
+function renderRetail(){
+  const R=(DATA.retail||[]);
+  $("#retsub").textContent="Schwarzman Center（Commons / Ivy / Elm / The Well）和 Steep Café 的菜单大多每天一样，所以单独列出：「每天都有」是这段时间每个开门日都供应的，其余标出具体哪几天。Café Med、Café Law、McNay 等没有在线菜单（官网写的是到店看），暂时收录不了。";
+  if(!R.length){$("#retlist").innerHTML=`<p class="none">这一版没有读取零售餐厅（只在网站自动更新时读取）。</p>`;return}
+  const days=new Set(ds.filter(d=>!st.fromToday||d>=tday));
+  const fmtd=d=>{const x=pd(d);return `${x.getMonth()+1}/${x.getDate()} 周${WD[x.getDay()]}`};
+  $("#retlist").innerHTML=R.map(o=>{
+    const od=o.open_dates.filter(d=>days.has(d));
+    const its=o.items.map(it=>({...it,dd:it.dates.filter(d=>days.has(d))})).filter(it=>it.dd.length&&it.cats.some(k=>st.cats.has(k)));
+    const status=od.length?`开门 ${od.length} 天：${od.map(fmtd).join("、")}`:"";
+    return `<div class="rcard"><h3>${esc(o.outlet)}</h3><div class="rs">${od.length?esc(status):'<span class="closed">Closed · 这段时间不开</span>'}</div>${od.length?(its.length?its.map(it=>`<div class="ri"${it.ing?` title="${esc("主要配料："+it.ing)}"`:""}><div>${it.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(it.dish)}</b></div><div class="when">${it.dd.length>=od.length?"<b>每天都有</b>":"只在 "+it.dd.map(d=>`<b>${esc(fmtd(d))}</b>`).join("、")}</div>${fbRow(it.dish,[o.outlet],it.dd[0],"retail")}</div>`).join(""):'<p class="none">没有符合筛选的硬菜</p>'):""}</div>`;
+  }).join("");
+}
+
 function renderRep(){
   const rows=DATA.fbcol||[];const cats=[...DATA.cats.filter(c=>c.key!=="unknown").map(c=>c.key),"other"];
   const nm=k=>k==="other"?"其他":CN[k];
@@ -870,6 +953,7 @@ function render(){
   const head=`<thead><tr><th>学院</th>${days.map(d=>meals.map((m,i)=>`<th class="${i?"":"dn"}">${pd(d).getMonth()+1}/${pd(d).getDate()} ${MEAL[m][0]}</th>`).join("")).join("")}</tr></thead>`;
   const body=schools.map(s=>`<tr><th>${esc(short(s))}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":"Closed"}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
   $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
+  renderRetail();
   renderFood();
   renderRep();
   save();
