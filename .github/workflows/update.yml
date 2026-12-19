@@ -2,7 +2,7 @@ name: 更新菜单网站
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # 每天 UTC 10:17 = 纽约时间早上 5:17（夏令时 6:17）
+    - cron: "17 0-4,11-23 * * *"   # 纽约时间早上 6 点到半夜，每小时更新一次（菜单、活动、评价）
   workflow_dispatch:         # 在 Actions 页面手动点 "Run workflow" 也能更新
   push:
     branches: [main]

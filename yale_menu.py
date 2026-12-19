@@ -392,6 +392,62 @@ def find_food_events(days=7):
                         limited=bool(RESTRICT.search(" ".join([e.get("host", ""), e.get("audience", ""), e["text"]])))))
     return out, errs
 
+
+# ---------------------------------------------------------------- 用户评价（Google 表单 → 表格）
+FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSeSlF6Vo6Cal6DDjCbwDMOMABp_PNdDH9CIJSZQThfV_uQA0Q/formResponse"
+FORM_FIELDS = {"college": "entry.680756951", "dish": "entry.611848811", "date": "entry.767895724",
+               "meal": "entry.1608575665", "rating": "entry.92639998", "comment": "entry.262574276",
+               "device": "entry.207556044"}
+FEEDBACK_CSV = os.environ.get("YM_FEEDBACK_CSV",
+    "https://docs.google.com/spreadsheets/d/1HvjearkSSmWaqxiJm9-TG7Wmq_m3Zrjtk6ksvoFIbMg/export?format=csv")
+
+
+def dish_key(college, dish):
+    return f"{college}|{clean_dish(dish).lower()}"
+
+
+def aggregate_feedback(rows):
+    """rows: [{college,dish,date,meal,rating,comment,device,ts}] -> (每道菜的统计, 学院口碑)"""
+    latest = {}
+    for r in rows:
+        college, dish = (r.get("college") or "").strip(), (r.get("dish") or "").strip()
+        rating = (r.get("rating") or "").strip().lower()
+        if not college or not dish or rating not in ("up", "down"):
+            continue
+        dev = (r.get("device") or "").strip()[:64] or f"anon-{len(latest)}"
+        latest[(dev, dish_key(college, dish))] = r | {"rating": rating, "college": college, "dish": dish}
+    fb = {}
+    for (_, k), r in latest.items():
+        x = fb.setdefault(k, {"up": 0, "down": 0, "comments": []})
+        x[r["rating"]] += 1
+        c = re.sub(r"\s+", " ", (r.get("comment") or "")).strip()[:140]
+        if c:
+            x["comments"].append({"c": c, "r": r["rating"], "d": (r.get("date") or "")[:10], "ts": r.get("ts", "")})
+    for x in fb.values():
+        x["comments"] = sorted(x["comments"], key=lambda c: c["ts"], reverse=True)[:5]
+        for c in x["comments"]:
+            c.pop("ts", None)
+    col = defaultdict(lambda: {"up": 0, "down": 0})
+    for (_, k), r in latest.items():
+        cats, _ = classify(r["dish"])
+        for cat in [c for c in cats if c != "unknown"] or ["other"]:
+            col[(r["college"], cat)][r["rating"]] += 1
+    colsum = [{"college": c, "cat": cat, **v} for (c, cat), v in sorted(col.items())]
+    return fb, colsum
+
+
+def fetch_feedback():
+    import csv, io
+    req = urllib.request.Request(FEEDBACK_CSV, headers={"User-Agent": "yale-menu-radar/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        text = r.read().decode("utf-8-sig", "replace")
+    rows = []
+    for row in csv.DictReader(io.StringIO(text)):
+        low = {(k or "").strip().lower(): v for k, v in row.items()}
+        ts = low.get("timestamp") or low.get("时间戳记") or next(iter(row.values()), "")
+        rows.append({k: low.get(k, "") for k in FORM_FIELDS} | {"ts": ts})
+    return rows
+
 # ---------------------------------------------------------------- 输出
 def clean_dish(n):
     return re.sub(r"\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$", "", re.sub(r"^(ESM|FM|BranSay|Bransay)\s+", "", n)).strip()
@@ -422,8 +478,9 @@ def print_console(recs, only_date=None):
         print(f"{n}: 午餐 {l} 次 · 晚餐 {d} 次 (按 学院×餐次 计)")
 
 
-def render_html(recs, meta, events=None):
-    payload = json.dumps({"recs": recs, "meta": meta, "events": events or [],
+def render_html(recs, meta, events=None, fb=None, fbcol=None):
+    payload = json.dumps({"recs": recs, "meta": meta, "events": events or [], "fb": fb or {}, "fbcol": fbcol or [],
+                          "form": {"post": FORM_POST, "fields": FORM_FIELDS},
                           "cats": [{"key": k, "name": n} for k, n, *_ in CATS] + [{"key": "unknown", "name": "待确认"}]},
                          ensure_ascii=False).replace("</", "<\\/")
     return TEMPLATE.replace("/*__DATA__*/null", payload)
@@ -485,8 +542,17 @@ def main():
     if a.json:
         json.dump({"meta": meta, "recs": recs, "events": events}, open(a.json, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
+    fb, fbcol = {}, []
+    if not a.offline:
+        try:
+            rows = fetch_feedback()
+            fb, fbcol = aggregate_feedback(rows)
+            print(f"读取评价 {len(rows)} 条", file=sys.stderr)
+        except Exception as e:
+            print(f"  ! 读取评价失败: {e}", file=sys.stderr)
+    meta["fb_ok"] = bool(fb) or not a.offline
     with open(a.out, "w", encoding="utf-8") as f:
-        f.write(render_html(recs, meta, events))
+        f.write(render_html(recs, meta, events, fb, fbcol))
     print_console(recs, dt.date.today().isoformat() if a.today else None)
     if events:
         print("\n== 有吃的活动 ==")
@@ -585,6 +651,25 @@ main.wrap{padding-top:36px;padding-bottom:10px}
 .dish .s{color:var(--mut);font-size:13.5px;margin-top:3px}
 .dish .s em{font-style:normal;color:var(--ink)}
 .none{color:var(--mut);font-size:14px;padding:10px 0}
+.fbr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+.vb{min-height:34px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 11px;font-size:14px;cursor:pointer}
+.vb[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.vb:hover{border-color:var(--mut)}
+.lc{font-size:13px;color:var(--mut);flex:1 1 180px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#sheet.on{display:flex}
+#sheet .box{background:var(--bg);color:var(--ink);width:min(560px,100%);border-radius:16px 16px 0 0;padding:20px 20px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){#sheet{align-items:center}#sheet .box{border-radius:16px}}
+#sheet h3{font-size:20px;margin:0 0 4px;font-family:"Noto Sans SC"}
+#sheet .sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+#sheet .lbl{font-size:13px;color:var(--mut);margin:12px 0 6px}
+#sheet .row{display:flex;flex-wrap:wrap;gap:8px}
+#sheet input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#sheet .act{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#sheet .go{background:var(--blue);color:#fff;border:0;padding:0 20px}
+#sheet .no{background:transparent;border:2px solid var(--line);color:var(--ink);padding:0 16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;display:none}
+#toast.on{display:block}
 .closed{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--mut);border:1.5px dashed var(--line);padding:6px 12px;border-radius:6px}
 .cl{color:var(--mut);font-size:13px;margin-top:2px}.cl b{font-weight:600}
 td .cx{font-size:11px;font-weight:700;color:var(--mut);opacity:.75}
@@ -619,6 +704,25 @@ td .cx{font-size:11px;font-weight:700;color:var(--mut);opacity:.75}
   <p class="legend" id="foodsub"></p>
   <div id="foodlist"></div>
 </section>
+
+<style>
+#rep{padding-top:8px;padding-bottom:20px}
+#rep td.r{font-family:Archivo;font-weight:700}
+#rep .bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px}
+</style>
+<section id="rep" class="wrap">
+  <h2 style="font-size:30px;margin-bottom:6px">学院口碑</h2>
+  <p class="legend" id="repsub"></p>
+  <div class="scroll"><table id="reptbl"></table></div>
+</section>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shh"><div class="box">
+  <h3 id="shh"></h3><div class="sub" id="shsub"></div>
+  <div class="lbl">你的评价</div><div class="row" id="shv"></div>
+  <div class="lbl" id="shcl">在哪个学院吃的？</div><div class="row" id="shc"></div>
+  <div class="lbl">一句短评（可不填，最多 140 字）</div><input type="text" id="shtxt" maxlength="140" placeholder="比如：很嫩 / 太咸 / 肉有点柴">
+  <div class="act"><button class="no" id="shno">取消</button><button class="go" id="shgo">提交</button></div>
+</div></div>
+<div id="toast" role="status"></div>
 
 <style>
 #grid{padding-top:20px;padding-bottom:40px}
@@ -691,6 +795,52 @@ DATA.meta.schools.forEach(n=>{const o=document.createElement("option");o.value=n
 sel.value=st.college;
 if(!ds.includes(tday))$("#fromtoday").hidden=true;
 
+const FB=DATA.fb||{},FORM=DATA.form;
+const clean0=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
+const fkey=(c,dish)=>`${c}|${clean0(dish).toLowerCase()}`;
+let DEV="";try{DEV=localStorage.getItem("ym-dev")||"";if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem("ym-dev",DEV)}}catch(e){DEV="nostore-"+String(Math.random()).slice(2)}
+let MINE={};try{MINE=JSON.parse(localStorage.getItem("ym-votes")||"{}")}catch(e){}
+function fbRow(dish,cols,d,m){
+  let up=0,down=0,cm=[];const per=[];
+  cols.forEach(c=>{const x=FB[fkey(c,dish)];if(x){up+=x.up;down+=x.down;per.push(`${short(c)}：👍${x.up} 👎${x.down}`);x.comments.forEach(k=>cm.push({...k,c2:c}))}});
+  const mine=cols.map(c=>MINE[fkey(c,dish)]).find(Boolean);
+  const top=cm[0];
+  const a=`data-dish="${esc(dish)}" data-cols="${esc(cols.join("||"))}" data-d="${esc(d)}" data-m="${esc(m)}"`;
+  return `<div class="fbr" title="${esc(per.join("\n")||"还没有人评价")}"><button class="vb" data-v="up" ${a} aria-pressed="${mine==="up"}">👍 ${up||""}</button><button class="vb" data-v="down" ${a} aria-pressed="${mine==="down"}">👎 ${down||""}</button>${top?`<span class="lc">“${esc(top.c)}” — ${esc(short(top.c2))}</span>`:""}</div>`;
+}
+let SH=null;
+function openSheet(b){
+  const cols=b.dataset.cols.split("||");SH={dish:b.dataset.dish,cols,d:b.dataset.d,m:b.dataset.m,v:b.dataset.v,c:cols.length===1?cols[0]:(st.college&&cols.includes(st.college)?st.college:"")};
+  $("#shh").textContent=SH.dish;$("#shsub").textContent=`${SH.d} · ${MEAL[SH.m]||""}`;$("#shtxt").value="";
+  drawSheet();$("#sheet").classList.add("on");setTimeout(()=>$("#shgo").focus(),30);
+}
+function drawSheet(){
+  $("#shv").innerHTML=[["up","👍 好吃"],["down","👎 踩雷"]].map(([k,n])=>`<button class="chip" data-sv="${k}" aria-pressed="${SH.v===k}">${n}</button>`).join("");
+  $("#shcl").hidden=$("#shc").hidden=SH.cols.length<2;
+  $("#shc").innerHTML=SH.cols.map(c=>`<button class="chip" data-sc="${esc(c)}" aria-pressed="${SH.c===c}">${esc(short(c))}</button>`).join("");
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),3200)}
+async function submitSheet(){
+  if(!SH.c){toast("先选一下是在哪个学院吃的");return}
+  const p=new URLSearchParams();const F=FORM.fields;
+  p.set(F.college,SH.c);p.set(F.dish,SH.dish);p.set(F.date,SH.d);p.set(F.meal,SH.m);p.set(F.rating,SH.v);p.set(F.comment,$("#shtxt").value.trim().slice(0,140));p.set(F.device,DEV);
+  $("#shgo").disabled=true;
+  try{await fetch(FORM.post,{method:"POST",mode:"no-cors",body:p});
+    MINE[fkey(SH.c,SH.dish)]=SH.v;try{localStorage.setItem("ym-votes",JSON.stringify(MINE))}catch(e){}
+    $("#sheet").classList.remove("on");toast("谢谢！评价会在 1 小时内计入");render();
+  }catch(e){toast("提交失败，检查一下网络再试")}
+  $("#shgo").disabled=false;
+}
+function renderRep(){
+  const rows=DATA.fbcol||[];const cats=[...DATA.cats.filter(c=>c.key!=="unknown").map(c=>c.key),"other"];
+  const nm=k=>k==="other"?"其他":CN[k];
+  if(!rows.length){$("#repsub").textContent="还没有评价。在上面的菜单里点 👍 或 👎，积累多了这里会显示每个学院做各类菜的好评率。";$("#reptbl").innerHTML="";return}
+  $("#repsub").textContent="按大家的 👍/👎 统计：每格是好评率和评价数（同一台设备对同一道菜只算最后一次）。";
+  const cols=[...new Set(rows.map(r=>r.college))].sort();
+  const get=(c,k)=>rows.find(r=>r.college===c&&r.cat===k);
+  $("#reptbl").innerHTML=`<thead><tr><th>学院</th>${cats.map(k=>`<th>${k==="other"?"其他":ic(k)+" "+esc(nm(k))}</th>`).join("")}</tr></thead><tbody>`+cols.map(c=>`<tr><th>${esc(short(c))}</th>${cats.map(k=>{const x=get(c,k);if(!x)return "<td></td>";const n=x.up+x.down,p=Math.round(x.up/n*100);return `<td class="r"><span class="bar" style="width:${Math.max(4,p*.5)}px;background:${p>=60?"#2e8b57":p>=40?"#c9a227":"#c0392b"}"></span>${p}% <span style="color:var(--mut);font-weight:400">(${n})</span></td>`}).join("")}</tr>`).join("")+"</tbody>";
+}
+
 function vis(r){return r.cats.some(k=>st.cats.has(k))&&(st.meal==="all"||r.meal===st.meal)&&(!st.college||r.school_name===st.college)&&(!st.fromToday||r.date>=tday)}
 
 function render(){
@@ -710,7 +860,7 @@ function render(){
       const shut=OPEN?ms.filter(s=>!OPEN.has(`${d}|${m}|${s}`)):[];
       if(OPEN&&ms.length&&shut.length===ms.length)return `<div class="meal"><h3>${MEAL[m]}</h3><span class="closed">${st.college?"Closed":"Closed · 全部关门"}</span></div>`;
       const shutHtml=shut.length?`<div class="cl"><b>Closed：</b>${shut.map(s=>esc(short(s))).join(" · ")}</div>`:"";
-      return `<div class="meal"><h3>${MEAL[m]}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc("主要配料："+v.ing)}"`:""}><div class="t">${v.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(n)}</b></div><div class="s">${v.s.size===DATA.meta.schools.length?"<em>全部学院</em>":[...v.s].sort().map(s=>esc(short(s))).join(" · ")}${v.src==="ingredients"?" · 按配料识别":""}</div></div>`).join(""):`<div class="none">—</div>`}</div>`;
+      return `<div class="meal"><h3>${MEAL[m]}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc("主要配料："+v.ing)}"`:""}><div class="t">${v.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(n)}</b></div><div class="s">${v.s.size===DATA.meta.schools.length?"<em>全部学院</em>":[...v.s].sort().map(s=>esc(short(s))).join(" · ")}${v.src==="ingredients"?" · 按配料识别":""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
     }).join("");
     return `<div class="day${d===tday?" today":""}${meals.length<2?" one":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div>${cols}</div>`;
   }).join("")||`<p class="none">没有符合条件的菜。</p>`;
@@ -721,6 +871,7 @@ function render(){
   const body=schools.map(s=>`<tr><th>${esc(short(s))}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":"Closed"}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
   $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
   renderFood();
+  renderRep();
   save();
 }
 
@@ -737,12 +888,18 @@ function renderFood(){
 }
 
 document.addEventListener("click",e=>{
+  const vb=e.target.closest(".vb");if(vb){openSheet(vb);return}
+  const sv=e.target.closest("[data-sv]");if(sv){SH.v=sv.dataset.sv;drawSheet();return}
+  const sc=e.target.closest("[data-sc]");if(sc){SH.c=sc.dataset.sc;drawSheet();return}
+  if(e.target.id==="shno"||e.target.id==="sheet"){$("#sheet").classList.remove("on");return}
+  if(e.target.id==="shgo"){submitSheet();return}
   const c=e.target.closest("[data-c]"),m=e.target.closest("[data-m]");
   if(c){const k=c.dataset.c;if(st.cats.has(k)&&st.cats.size>1)st.cats.delete(k);else st.cats.add(k);render()}
   if(m){st.meal=m.dataset.m;render()}
   if(e.target.closest("#fromtoday")){st.fromToday=!st.fromToday;render()}
 });
 sel.addEventListener("change",()=>{st.college=sel.value;render()});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#sheet").classList.remove("on")});
 
 $("#foot").innerHTML=`<p>数据来自 Yale Hospitality 的 Nutrislice 菜单接口，生成于 ${esc(DATA.meta.generated)}${DATA.meta.source==="offline"?"（本页只用了每餐的主菜摘要，没有读配料）":""}。</p><p>判断方法：先看菜名里的关键词（salmon、shrimp、beef、lamb 等），菜名看不出来时再看排在最前面的两种配料；名字带 vegan、meatless、plant-spired、Impossible、Gardein 之类的素食替代品不算${DATA.meta.include_all?"":"；每天都有的常设菜（比如汉堡档口）默认不算"}。“待确认”是名字看不出用什么肉的菜（如 Shepherd's Pie、汉堡），用脚本实时抓取时会按配料自动归类。</p><p>“Closed”表示食堂系统里这一餐没有菜单，通常是关门（假期、周末），也可能是菜单还没发布。</p><p>食堂可能临时换菜，以现场为准。</p>`;
 
