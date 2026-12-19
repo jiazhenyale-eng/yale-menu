@@ -1,0 +1,13 @@
+name: probe-schools
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          js=json.load(urllib.request.urlopen("https://yalehospitality.api.nutrislice.com/menu/api/schools/"))
+          for s in js:
+              print("S |", s["name"], "|", s["slug"], "|", ",".join(m["slug"]+":"+m["name"] for m in s.get("active_menu_types",[])), "|", s.get("operating_status"))
+          PY
