@@ -1,0 +1,16 @@
+name: probe-form
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL "https://docs.google.com/forms/d/e/1FAIpQLSeSlF6Vo6Cal6DDjCbwDMOMABp_PNdDH9CIJSZQThfV_uQA0Q/viewform" -o f.html
+          python3 - <<'PY'
+          import re,json
+          h=open("f.html",encoding="utf-8").read()
+          m=re.search(r"FB_PUBLIC_LOAD_DATA_ = (.*?);</script>",h,re.S)
+          d=json.loads(m.group(1))
+          for q in d[1][1]:
+              print("Q", q[1], q[4][0][0] if q[4] else None)
+          PY
