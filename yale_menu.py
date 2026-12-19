@@ -114,15 +114,17 @@ def fetch_schools():
     for s in get("/schools/"):
         types = s.get("active_menu_types", [])
         meals = [m["slug"] for m in types if m["slug"] in MEALS]
+        geo = s.get("geolocation") or {}
+        place = {"address": s.get("address") or "", "lat": geo.get("latitude"), "lng": geo.get("longitude")}
         if meals:
-            halls.append({"slug": s["slug"], "name": s["name"], "meals": meals})
+            halls.append({"slug": s["slug"], "name": s["name"], "meals": meals, "place": place})
             continue
         for m in types:
             if m["slug"] in ("breakfast",):
                 continue
             same_place = re.search(r"offering|available|all day|menu", m["name"], re.I)
             outlet = s["name"] if same_place else f'{s["name"].replace(" Center", "")} · {m["name"]}'
-            retail.append({"slug": s["slug"], "menu": m["slug"], "outlet": outlet})
+            retail.append({"slug": s["slug"], "menu": m["slug"], "outlet": outlet, "place": place})
     return halls, retail
 
 
@@ -543,6 +545,7 @@ def main():
     base = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     results = []
     retail_rows = defaultdict(list)
+    retail_menus = []
     if a.offline:
         js = json.load(open(a.offline, encoding="utf-8"))
         for s in js["schools"]:
@@ -579,6 +582,12 @@ def main():
             dates.add(r["date"])
             open_keys.add(f'{r["date"]}|{m}|{s["name"]}')
     retail = build_retail(retail_rows, dates) if retail_rows else []
+    places = {}
+    for sch, *_ in results:
+        if sch.get("place"):
+            places[sch["name"]] = sch["place"]
+    for r in (retail_menus if not a.offline else []):
+        places.setdefault(r["outlet"], r["place"])
     events, ev_errs = [], []
     if not a.offline and not a.no_events:
         print("在 Yale 活动日历和 YaleConnect 里找 free food…", file=sys.stderr)
@@ -587,7 +596,8 @@ def main():
             "today": dt.date.today().isoformat(), "dates": sorted(dates),
             "schools": sorted({s["name"] for s, *_ in results}), "include_all": a.all,
             "open": sorted(open_keys), "meal_schools": {k: sorted(v) for k, v in meal_schools.items()},
-            "events_ok": not a.offline and not a.no_events and len(ev_errs) < 2}
+            "events_ok": not a.offline and not a.no_events and len(ev_errs) < 2,
+            "places": places}
     if a.json:
         json.dump({"meta": meta, "recs": recs, "events": events}, open(a.json, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
@@ -658,6 +668,13 @@ header .sub{opacity:.8;margin-top:10px;font-size:15px}
 #board .v{font-family:Archivo;font-weight:800;font-size:20px;text-align:right}
 #foodlink{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#ffd54a;color:#1d1d1d;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:16px}
 #foodlink .ic{width:26px;height:26px}#foodlink:empty{display:none}
+#jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px}
+#jump a{color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+#jump a:hover{opacity:1}
+html{scroll-padding-top:90px}
+.pl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.pl:hover{color:var(--ink);text-decoration-style:solid}
+.maplink{font-size:13px;font-weight:600;margin-left:8px;color:var(--fish);text-decoration:none;white-space:nowrap}
 @media(max-width:720px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header><div class="wrap">
@@ -666,6 +683,7 @@ header .sub{opacity:.8;margin-top:10px;font-size:15px}
   <p id="finding"></p>
   <div id="board"></div>
   <a id="foodlink" href="#food"></a>
+  <nav id="jump" aria-label="页面跳转"><a href="#menu">菜单</a><a href="#retail">零售餐厅</a><a href="#food">Free food</a><a href="#rep">学院口碑</a><a href="#grid">按学院看</a></nav>
 </div></header>
 
 <style>
@@ -729,7 +747,7 @@ main.wrap{padding-top:36px;padding-bottom:10px}
 td .cx{font-size:11px;font-weight:700;color:var(--mut);opacity:.75}
 @media(max-width:720px){.day{grid-template-columns:minmax(0,1fr)}.dh{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}.meal{margin-bottom:10px}}
 </style>
-<main class="wrap">
+<main class="wrap" id="menu">
   <h2 style="font-size:30px;margin-bottom:18px">逐日 · 午餐 vs 晚餐</h2>
   <div id="days"></div>
 </main>
@@ -805,7 +823,7 @@ td.dn{border-left:1px solid var(--line)}
 </style>
 <section id="grid" class="wrap">
   <h2 style="font-size:30px;margin-bottom:6px">按学院看</h2>
-  <p class="legend">每格的小头像是该学院当天这一餐出现的硬菜：鱼、虾、牛头、羊头；灰色问号是待确认。鼠标悬停看菜名。</p>
+  <p class="legend">每格的小头像是该学院当天这一餐出现的硬菜：鱼、虾、牛头、羊头；灰色问号是待确认。鼠标悬停看菜名，点学院名字打开地图导航。</p>
   <div class="scroll"><table id="tbl"></table></div>
 </section>
 
@@ -876,7 +894,9 @@ const sel=$("#college");
 DATA.meta.schools.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=short(n);sel.appendChild(o)});
 sel.value=st.college;
 
-const FB=DATA.fb||{},FORM=DATA.form;
+const FB=DATA.fb||{},FORM=DATA.form,PL=DATA.meta.places||{};
+const mapUrl=n=>{const p=PL[n];if(!p)return "";const q=p.address?`${n.replace(/ · /," ")}, ${p.address}`:(p.lat&&p.lng?`${p.lat},${p.lng}`:"");return q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):""};
+const place=n=>{const u=mapUrl(n);return u?`<a class="pl" href="${esc(u)}" target="_blank" rel="noopener" title="在地图上打开 ${esc(n)}">${esc(short(n))}</a>`:esc(short(n))};
 const clean0=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
 const fkey=(c,dish)=>`${c}|${clean0(dish).toLowerCase()}`;
 let DEV="";try{DEV=localStorage.getItem("ym-dev")||"";if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem("ym-dev",DEV)}}catch(e){DEV="nostore-"+String(Math.random()).slice(2)}
@@ -922,7 +942,7 @@ function renderRetail(){
     const od=o.open_dates.filter(d=>days.has(d));
     const its=o.items.map(it=>({...it,dd:it.dates.filter(d=>days.has(d))})).filter(it=>it.dd.length&&it.cats.some(k=>st.cats.has(k)));
     const status=od.length?`开门 ${od.length} 天：${od.map(fmtd).join("、")}`:"";
-    return `<div class="rcard"><h3>${esc(o.outlet)}</h3><div class="rs">${od.length?esc(status):'<span class="closed">Closed · 这段时间不开</span>'}</div>${od.length?(its.length?its.map(it=>`<div class="ri"${it.ing?` title="${esc("主要配料："+it.ing)}"`:""}><div>${it.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(it.dish)}</b></div><div class="when">${(()=>{const miss=od.filter(d=>!it.dd.includes(d));return !miss.length?"<b>每天都有</b>":(miss.length<=2&&it.dd.length>miss.length)?`<b>基本每天都有</b>（${miss.map(fmtd).map(esc).join("、")} 没有）`:"只在 "+it.dd.map(d=>`<b>${esc(fmtd(d))}</b>`).join("、")})()}</div>${fbRow(it.dish,[o.outlet],it.dd[0],"retail")}</div>`).join(""):'<p class="none">没有符合筛选的硬菜</p>'):""}</div>`;
+    return `<div class="rcard"><h3>${esc(o.outlet)}${mapUrl(o.outlet)?`<a class="maplink" href="${esc(mapUrl(o.outlet))}" target="_blank" rel="noopener">📍 地图</a>`:""}</h3><div class="rs">${od.length?esc(status):'<span class="closed">Closed · 这段时间不开</span>'}</div>${od.length?(its.length?its.map(it=>`<div class="ri"${it.ing?` title="${esc("主要配料："+it.ing)}"`:""}><div>${it.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(it.dish)}</b></div><div class="when">${(()=>{const miss=od.filter(d=>!it.dd.includes(d));return !miss.length?"<b>每天都有</b>":(miss.length<=2&&it.dd.length>miss.length)?`<b>基本每天都有</b>（${miss.map(fmtd).map(esc).join("、")} 没有）`:"只在 "+it.dd.map(d=>`<b>${esc(fmtd(d))}</b>`).join("、")})()}</div>${fbRow(it.dish,[o.outlet],it.dd[0],"retail")}</div>`).join(""):'<p class="none">没有符合筛选的硬菜</p>'):""}</div>`;
   }).join("");
 }
 
@@ -956,7 +976,7 @@ function render(){
       const shut=OPEN?ms.filter(s=>!OPEN.has(`${d}|${m}|${s}`)):[];
       if(OPEN&&ms.length&&shut.length===ms.length)return `<div class="meal"><h3>${MEAL[m]}</h3><span class="closed">${st.college?"Closed":"Closed · 全部关门"}</span></div>`;
       const shutHtml=shut.length?`<div class="cl"><b>Closed：</b>${shut.map(s=>esc(short(s))).join(" · ")}</div>`:"";
-      return `<div class="meal"><h3>${MEAL[m]}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc("主要配料："+v.ing)}"`:""}><div class="t">${v.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(n)}</b></div><div class="s">${v.s.size===DATA.meta.schools.length?"<em>全部学院</em>":[...v.s].sort().map(s=>esc(short(s))).join(" · ")}${v.src==="ingredients"?" · 按配料识别":""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
+      return `<div class="meal"><h3>${MEAL[m]}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc("主要配料："+v.ing)}"`:""}><div class="t">${v.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(n)}</b></div><div class="s">${v.s.size===DATA.meta.schools.length?"<em>全部学院</em>":[...v.s].sort().map(place).join(" · ")}${v.src==="ingredients"?" · 按配料识别":""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
     }).join("");
     return `<div class="day${d===tday?" today":""}${meals.length<2?" one":""}"><div class="dh"><div class="d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="w">周${WD[dt.getDay()]}</div></div>${cols}</div>`;
   }).join("")||`<p class="none">没有符合条件的菜。</p>`;
@@ -964,7 +984,7 @@ function render(){
   /* grid */
   const schools=st.college?[st.college]:DATA.meta.schools;
   const head=`<thead><tr><th>学院</th>${days.map(d=>meals.map((m,i)=>`<th class="${i?"":"dn"}">${pd(d).getMonth()+1}/${pd(d).getDate()} ${MEAL[m][0]}</th>`).join("")).join("")}</tr></thead>`;
-  const body=schools.map(s=>`<tr><th>${esc(short(s))}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":"Closed"}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
+  const body=schools.map(s=>`<tr><th>${place(s)}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":"Closed"}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
   $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
   renderRetail();
   renderFood();
