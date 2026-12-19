@@ -46,7 +46,7 @@ CATS = [
      r"|bolognese|picadillo|galbi|kalbi|bistec",
      r"\bbeef\b(?! (base|broth|stock|bouillon|bone|gelatin))"),
     ("lamb", "羊",
-     r"\blamb\b|mutton|\bgoat\b|gyro",
+     r"\blamb\b|mutton|\bgoat\b(?! cheese)|gyro",
      r"\blamb\b|mutton|\bgoat\b"),
 ]
 # 名字里有这些词 = 素食替代品，不算
@@ -89,7 +89,8 @@ def classify(name, ingredients=None, icons=()):
     if ingredients is not None:
         # 配料名形如 "Sauce Fish" "Base Beef"：调味料/高汤不算
         top = " | ".join(i for i in top_ingredients(ingredients, 3)
-                         if not re.match(r"(sauce|base|spice|stock|broth|seasoning|oil|dressing|paste|"
+                         if not re.match(r"(sauce|base|spice|stock|broth|seasoning|oil|dressing|paste|cheese|milk|"
+                                         r"butter|cream|yogurt|"
                                          r"bouillon|marinade|glaze|dip|soup base)\b", i, re.I)
                          and not re.search(r"\b(base|broth|stock|bouillon|sauce)\b", i, re.I))
         cats = [k for k, _, _, ri in CAT_RE if ri.search(top)]
@@ -910,7 +911,7 @@ function renderRetail(){
     const od=o.open_dates.filter(d=>days.has(d));
     const its=o.items.map(it=>({...it,dd:it.dates.filter(d=>days.has(d))})).filter(it=>it.dd.length&&it.cats.some(k=>st.cats.has(k)));
     const status=od.length?`开门 ${od.length} 天：${od.map(fmtd).join("、")}`:"";
-    return `<div class="rcard"><h3>${esc(o.outlet)}</h3><div class="rs">${od.length?esc(status):'<span class="closed">Closed · 这段时间不开</span>'}</div>${od.length?(its.length?its.map(it=>`<div class="ri"${it.ing?` title="${esc("主要配料："+it.ing)}"`:""}><div>${it.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(it.dish)}</b></div><div class="when">${it.dd.length>=od.length?"<b>每天都有</b>":"只在 "+it.dd.map(d=>`<b>${esc(fmtd(d))}</b>`).join("、")}</div>${fbRow(it.dish,[o.outlet],it.dd[0],"retail")}</div>`).join(""):'<p class="none">没有符合筛选的硬菜</p>'):""}</div>`;
+    return `<div class="rcard"><h3>${esc(o.outlet)}</h3><div class="rs">${od.length?esc(status):'<span class="closed">Closed · 这段时间不开</span>'}</div>${od.length?(its.length?its.map(it=>`<div class="ri"${it.ing?` title="${esc("主要配料："+it.ing)}"`:""}><div>${it.cats.map(k=>`<span class="tag" style="color:${col(k)}">${ic(k)}${esc(CN[k])}</span>`).join("")}<b>${esc(it.dish)}</b></div><div class="when">${(()=>{const miss=od.filter(d=>!it.dd.includes(d));return !miss.length?"<b>每天都有</b>":(miss.length<=2&&it.dd.length>miss.length)?`<b>基本每天都有</b>（${miss.map(fmtd).map(esc).join("、")} 没有）`:"只在 "+it.dd.map(d=>`<b>${esc(fmtd(d))}</b>`).join("、")})()}</div>${fbRow(it.dish,[o.outlet],it.dd[0],"retail")}</div>`).join(""):'<p class="none">没有符合筛选的硬菜</p>'):""}</div>`;
   }).join("");
 }
 
