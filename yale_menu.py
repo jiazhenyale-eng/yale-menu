@@ -47,7 +47,7 @@ CATS = [
      r"\bbeef\b(?! (base|broth|stock|bouillon|bone|gelatin))"),
     ("lamb", "羊",
      r"\blamb\b|mutton|\bgoat\b(?! cheese)|gyro",
-     r"\blamb\b|mutton|\bgoat\b"),
+     r"\blamb\b|mutton|(?<!cheese )\bgoat\b(?! cheese|.?s? milk)"),
 ]
 # 名字里有这些词 = 素食替代品，不算
 EXCLUDE = re.compile(
