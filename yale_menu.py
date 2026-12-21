@@ -949,8 +949,9 @@ en:{name:"English",title:"Yale Dining Protein Radar",
  foot:(g,off,all)=>`<p>Data from Yale Hospitality's Nutrislice menus, generated ${g}${off?" (this page used only each meal's main-dish summary, not ingredients)":""}.</p><p>How dishes are sorted: keywords in the dish name (salmon, shrimp, beef, lamb…), and when the name doesn't say, the first couple of ingredients. Plant-based substitutes (vegan, meatless, plant-spired, Impossible, Gardein…) don't count${all?"":"; neither do items served every day (like the burger station)"}. “Unconfirmed” means the name doesn't say which meat; live runs sort these by ingredients.</p><p>“Closed” means there's no menu for that meal in the dining system — usually closed (breaks, weekends), sometimes just not published yet.</p><p>Tap a dish name to see photos on Google Images.</p><p>Menus can change at the last minute; what's on the line wins.</p>`}
 };
 let lang="zh";
-try{const q=new URLSearchParams(location.search).get("lang");lang=q&&L[q]?q:(localStorage.getItem("ym-lang")||((navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en"))}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en"}
-if(!L[lang])lang="en";
+// 默认中文；?lang=en 链接或者点过切换按钮（会记住）才显示英文
+try{const q=new URLSearchParams(location.search).get("lang");lang=q&&L[q]?q:(localStorage.getItem("ym-lang")||"zh")}catch(e){lang="zh"}
+if(!L[lang])lang="zh";
 const t=(k,...a)=>{const v=(L[lang][k]!==undefined?L[lang][k]:L.zh[k]);return typeof v==="function"?v(...a):v};
 const CNn=k=>t("cat_"+k);
 const MEALn=m=>t("meal_"+m);
