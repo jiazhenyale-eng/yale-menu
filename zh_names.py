@@ -283,7 +283,11 @@ WORDS = {
     "fajitas": "法士达", "tzatziki": "希腊酸奶黄瓜酱", "hummus": "鹰嘴豆泥", "rice pilaf": "抓饭",
     "couscous": "古斯米", "quinoa": "藜麦", "polenta": "玉米糊", "mashed potatoes": "土豆泥", "nachos": "玉米片", "lettuce wraps": "生菜包",
 }
-SKIP = {"the", "a", "of", "&", "and", "ysc", "fresko"}  # 品牌名、前缀直接跳过
+SKIP = {"the", "a", "of", "&", "and", "ysc", "fresko",
+        # 有的学院会把自己的名字写进菜名（如 "Pierson Lemon Herb Salmon"），翻译时略过
+        "pierson", "berkeley", "branford", "davenport", "morse", "saybrook", "silliman", "trumbull",
+        "stiles", "hopper", "franklin", "murray", "dwight", "edwards", "jonathan", "ezra", "grace",
+        "benjamin", "pauli", "timothy", "td", "je", "bf", "pm", "gh"}  # 品牌名、前缀直接跳过
 JOIN = {"with", "w", "over", "on", "atop", "served", "topped", "in"}  # 「主菜 配 配菜」
 
 

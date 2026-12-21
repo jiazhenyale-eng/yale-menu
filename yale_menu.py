@@ -492,7 +492,7 @@ def fetch_feedback():
 
 # ---------------------------------------------------------------- 输出
 def clean_dish(n):
-    return re.sub(r"\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$", "", re.sub(r"^(ESM|FM|BranSay|Bransay)\s+", "", n)).strip()
+    return re.sub(r"\s+\d{1,2}[.\-/]\d{1,2}([.\-/]\d{2,4})?$", "", re.sub(r"^(ESM|FM|BranSay|Bransay)\s+", "", n)).strip()
 
 
 def _load_zh():
@@ -960,7 +960,7 @@ const CATS=DATA.cats.filter(c=>c.key!=="unknown"||DATA.recs.some(r=>r.cats.inclu
 const OPEN=DATA.meta.open?new Set(DATA.meta.open):null;
 const EVS=DATA.events||[];
 const short=n=>n.replace(/ College$/,"").replace(/^Charley's Place \(School of Management\)$/,"SOM Charley's");
-const clean=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}\.\d{1,2}(\.\d{2,4})?$/,"").trim();
+const clean=n=>n.replace(/^(ESM|FM|BranSay|Bransay)\s+/,"").replace(/\s+\d{1,2}[.\-/]\d{1,2}([.\-/]\d{2,4})?$/,"").trim();
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const tday=(()=>{const x=new Date();return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`})();
 const st={cats:new Set(CATS.map(c=>c.key)),meal:"all",college:"",range:"week"};
