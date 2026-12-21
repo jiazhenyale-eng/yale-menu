@@ -751,7 +751,10 @@ main.wrap{padding-top:36px;padding-bottom:10px}
 .dh .d{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:40px;line-height:1}
 .dh .w{color:var(--mut);font-size:15px;margin-top:4px}
 .dh .tdy{color:var(--shrimp);font-weight:600}
-.meal h3{font-size:14px;color:var(--mut);font-weight:600;font-family:"Noto Sans SC";margin-bottom:8px}
+.meal h3{font-size:22px;line-height:1.2;color:var(--ink);font-weight:800;font-family:"Noto Sans SC";margin-bottom:10px;padding-left:10px;border-left:5px solid #e9a23b;display:flex;align-items:center;gap:7px}
+.meal h3.dinner{border-left-color:#6b7be8}
+.meal h3 .mi{font-size:20px}
+@media(max-width:720px){.meal h3{font-size:20px}}
 .dish{background:var(--card);padding:10px 12px;margin-bottom:8px}
 .dish .t{line-height:1.45}
 .tag{display:inline-flex;align-items:center;gap:4px;margin-right:8px;vertical-align:-4px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -1097,9 +1100,9 @@ function render(){
       const items=[...g.entries()].sort((a,b)=>b[1].s.size-a[1].s.size);
       const ms=(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]||DATA.meta.schools).filter(s=>!st.college||s===st.college);
       const shut=OPEN?ms.filter(s=>!OPEN.has(`${d}|${m}|${s}`)):[];
-      if(OPEN&&ms.length&&shut.length===ms.length)return `<div class="meal"><h3>${MEALn(m)}</h3><span class="closed">${esc(st.college?t("closed_one"):t("closed_all"))}</span></div>`;
+      if(OPEN&&ms.length&&shut.length===ms.length)return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3><span class="closed">${esc(st.college?t("closed_one"):t("closed_all"))}</span></div>`;
       const shutHtml=shut.length?`<div class="cl"><b>${esc(t("closed_list"))}</b>${shut.map(s=>esc(short(s))).join(" · ")}</div>`:"";
-      return `<div class="meal"><h3>${MEALn(m)}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc(t("ing")+v.ing)}"`:""}><div class="t">${v.cats.map(tagHtml).join("")}${dishH(n)}</div><div class="s">${v.s.size===DATA.meta.schools.length?`<em>${esc(t("all_colleges"))}</em>`:[...v.s].sort().map(place).join(" · ")}${v.src==="ingredients"?" · "+esc(t("by_ing")):""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
+      return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc(t("ing")+v.ing)}"`:""}><div class="t">${v.cats.map(tagHtml).join("")}${dishH(n)}</div><div class="s">${v.s.size===DATA.meta.schools.length?`<em>${esc(t("all_colleges"))}</em>`:[...v.s].sort().map(place).join(" · ")}${v.src==="ingredients"?" · "+esc(t("by_ing")):""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
     }).join("");
     return `<div class="day${d===tday?" today":""}${meals.length<2?" one":""}">${dayHead(d)}${cols}</div>`;
   }).join("")||`<p class="none">${esc(t("no_match"))}</p>`;
