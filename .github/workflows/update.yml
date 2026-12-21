@@ -4,11 +4,16 @@ on:
   schedule:
     - cron: "7,37 0-4,11-23 * * *"   # 纽约时间早上 6 点到半夜，每小时更新一次（菜单、活动、评价）
   workflow_dispatch:         # 在 Actions 页面手动点 "Run workflow" 也能更新
+    inputs:
+      snapshot:
+        description: "同时把生成的网页存到 snapshot 分支（用来做截图）"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write   # 只有手动勾选 snapshot 时才会写入 snapshot 分支
   pages: write
   id-token: write
 
@@ -30,6 +35,15 @@ jobs:
         run: |
           mkdir -p site
           python3 yale_menu.py --weeks 2 --out site/index.html --json site/menu.json
+      - name: 保存一份网页到 snapshot 分支（仅手动勾选时）
+        if: github.event_name == 'workflow_dispatch' && inputs.snapshot
+        run: |
+          cd site
+          git init -q -b snapshot
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "snapshot $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" snapshot
+          rm -rf .git
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
