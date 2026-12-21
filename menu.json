@@ -1,0 +1,3627 @@
+{
+ "meta": {
+  "generated": "2026-12-21 13:00",
+  "source": "live",
+  "today": "2026-12-21",
+  "dates": [
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02"
+  ],
+  "schools": [
+   "Benjamin Franklin College",
+   "Berkeley College",
+   "Branford College",
+   "Charley's Place (School of Management)",
+   "Davenport College",
+   "Ezra Stiles College",
+   "Grace Hopper College",
+   "Jonathan Edwards College",
+   "Morse College",
+   "Pauli Murray College",
+   "Pierson College",
+   "Saybrook College",
+   "Silliman College",
+   "The Refectory at Divinity",
+   "Timothy Dwight College",
+   "Trumbull College",
+   "West Campus Café"
+  ],
+  "include_all": false,
+  "open": [
+   "2026-12-20|dinner|Benjamin Franklin College",
+   "2026-12-20|dinner|Berkeley College",
+   "2026-12-20|dinner|Branford College",
+   "2026-12-20|dinner|Davenport College",
+   "2026-12-20|dinner|Ezra Stiles College",
+   "2026-12-20|dinner|Grace Hopper College",
+   "2026-12-20|dinner|Jonathan Edwards College",
+   "2026-12-20|dinner|Morse College",
+   "2026-12-20|dinner|Pauli Murray College",
+   "2026-12-20|dinner|Pierson College",
+   "2026-12-20|dinner|Saybrook College",
+   "2026-12-20|dinner|Silliman College",
+   "2026-12-20|dinner|Timothy Dwight College",
+   "2026-12-20|dinner|Trumbull College",
+   "2026-12-20|lunch|Benjamin Franklin College",
+   "2026-12-20|lunch|Berkeley College",
+   "2026-12-20|lunch|Branford College",
+   "2026-12-20|lunch|Davenport College",
+   "2026-12-20|lunch|Ezra Stiles College",
+   "2026-12-20|lunch|Grace Hopper College",
+   "2026-12-20|lunch|Jonathan Edwards College",
+   "2026-12-20|lunch|Morse College",
+   "2026-12-20|lunch|Pauli Murray College",
+   "2026-12-20|lunch|Pierson College",
+   "2026-12-20|lunch|Saybrook College",
+   "2026-12-20|lunch|Silliman College",
+   "2026-12-20|lunch|Timothy Dwight College",
+   "2026-12-20|lunch|Trumbull College",
+   "2026-12-21|dinner|Benjamin Franklin College",
+   "2026-12-21|dinner|Berkeley College",
+   "2026-12-21|dinner|Branford College",
+   "2026-12-21|dinner|Davenport College",
+   "2026-12-21|dinner|Ezra Stiles College",
+   "2026-12-21|dinner|Grace Hopper College",
+   "2026-12-21|dinner|Jonathan Edwards College",
+   "2026-12-21|dinner|Morse College",
+   "2026-12-21|dinner|Pauli Murray College",
+   "2026-12-21|dinner|Pierson College",
+   "2026-12-21|dinner|Saybrook College",
+   "2026-12-21|dinner|Silliman College",
+   "2026-12-21|dinner|Timothy Dwight College",
+   "2026-12-21|dinner|Trumbull College",
+   "2026-12-21|lunch|Benjamin Franklin College",
+   "2026-12-21|lunch|Berkeley College",
+   "2026-12-21|lunch|Branford College",
+   "2026-12-21|lunch|Davenport College",
+   "2026-12-21|lunch|Ezra Stiles College",
+   "2026-12-21|lunch|Grace Hopper College",
+   "2026-12-21|lunch|Jonathan Edwards College",
+   "2026-12-21|lunch|Morse College",
+   "2026-12-21|lunch|Pauli Murray College",
+   "2026-12-21|lunch|Pierson College",
+   "2026-12-21|lunch|Saybrook College",
+   "2026-12-21|lunch|Silliman College",
+   "2026-12-21|lunch|The Refectory at Divinity",
+   "2026-12-21|lunch|Timothy Dwight College",
+   "2026-12-21|lunch|Trumbull College",
+   "2026-12-21|lunch|West Campus Café",
+   "2026-12-22|dinner|Benjamin Franklin College",
+   "2026-12-22|dinner|Berkeley College",
+   "2026-12-22|dinner|Branford College",
+   "2026-12-22|dinner|Davenport College",
+   "2026-12-22|dinner|Ezra Stiles College",
+   "2026-12-22|dinner|Grace Hopper College",
+   "2026-12-22|dinner|Jonathan Edwards College",
+   "2026-12-22|dinner|Morse College",
+   "2026-12-22|dinner|Pauli Murray College",
+   "2026-12-22|dinner|Pierson College",
+   "2026-12-22|dinner|Saybrook College",
+   "2026-12-22|dinner|Silliman College",
+   "2026-12-22|dinner|Timothy Dwight College",
+   "2026-12-22|dinner|Trumbull College",
+   "2026-12-22|lunch|Benjamin Franklin College",
+   "2026-12-22|lunch|Berkeley College",
+   "2026-12-22|lunch|Branford College",
+   "2026-12-22|lunch|Charley's Place (School of Management)",
+   "2026-12-22|lunch|Davenport College",
+   "2026-12-22|lunch|Ezra Stiles College",
+   "2026-12-22|lunch|Grace Hopper College",
+   "2026-12-22|lunch|Jonathan Edwards College",
+   "2026-12-22|lunch|Morse College",
+   "2026-12-22|lunch|Pauli Murray College",
+   "2026-12-22|lunch|Pierson College",
+   "2026-12-22|lunch|Saybrook College",
+   "2026-12-22|lunch|Silliman College",
+   "2026-12-22|lunch|The Refectory at Divinity",
+   "2026-12-22|lunch|Timothy Dwight College",
+   "2026-12-22|lunch|Trumbull College",
+   "2026-12-23|dinner|Benjamin Franklin College",
+   "2026-12-23|dinner|Berkeley College",
+   "2026-12-23|dinner|Branford College",
+   "2026-12-23|dinner|Davenport College",
+   "2026-12-23|dinner|Ezra Stiles College",
+   "2026-12-23|dinner|Grace Hopper College",
+   "2026-12-23|dinner|Jonathan Edwards College",
+   "2026-12-23|dinner|Morse College",
+   "2026-12-23|dinner|Pauli Murray College",
+   "2026-12-23|dinner|Pierson College",
+   "2026-12-23|dinner|Saybrook College",
+   "2026-12-23|dinner|Silliman College",
+   "2026-12-23|dinner|Timothy Dwight College",
+   "2026-12-23|dinner|Trumbull College",
+   "2026-12-23|lunch|Benjamin Franklin College",
+   "2026-12-23|lunch|Berkeley College",
+   "2026-12-23|lunch|Branford College",
+   "2026-12-23|lunch|Charley's Place (School of Management)",
+   "2026-12-23|lunch|Davenport College",
+   "2026-12-23|lunch|Ezra Stiles College",
+   "2026-12-23|lunch|Grace Hopper College",
+   "2026-12-23|lunch|Jonathan Edwards College",
+   "2026-12-23|lunch|Morse College",
+   "2026-12-23|lunch|Pauli Murray College",
+   "2026-12-23|lunch|Pierson College",
+   "2026-12-23|lunch|Saybrook College",
+   "2026-12-23|lunch|Silliman College",
+   "2026-12-23|lunch|The Refectory at Divinity",
+   "2026-12-23|lunch|Timothy Dwight College",
+   "2026-12-23|lunch|Trumbull College",
+   "2026-12-24|dinner|Benjamin Franklin College",
+   "2026-12-24|dinner|Berkeley College",
+   "2026-12-24|dinner|Branford College",
+   "2026-12-24|dinner|Davenport College",
+   "2026-12-24|dinner|Ezra Stiles College",
+   "2026-12-24|dinner|Grace Hopper College",
+   "2026-12-24|dinner|Jonathan Edwards College",
+   "2026-12-24|dinner|Morse College",
+   "2026-12-24|dinner|Pauli Murray College",
+   "2026-12-24|dinner|Pierson College",
+   "2026-12-24|dinner|Saybrook College",
+   "2026-12-24|dinner|Silliman College",
+   "2026-12-24|dinner|Timothy Dwight College",
+   "2026-12-24|dinner|Trumbull College",
+   "2026-12-24|lunch|Benjamin Franklin College",
+   "2026-12-24|lunch|Berkeley College",
+   "2026-12-24|lunch|Branford College",
+   "2026-12-24|lunch|Charley's Place (School of Management)",
+   "2026-12-24|lunch|Davenport College",
+   "2026-12-24|lunch|Ezra Stiles College",
+   "2026-12-24|lunch|Grace Hopper College",
+   "2026-12-24|lunch|Jonathan Edwards College",
+   "2026-12-24|lunch|Morse College",
+   "2026-12-24|lunch|Pauli Murray College",
+   "2026-12-24|lunch|Pierson College",
+   "2026-12-24|lunch|Saybrook College",
+   "2026-12-24|lunch|Silliman College",
+   "2026-12-24|lunch|The Refectory at Divinity",
+   "2026-12-24|lunch|Timothy Dwight College",
+   "2026-12-24|lunch|Trumbull College",
+   "2026-12-25|dinner|Benjamin Franklin College",
+   "2026-12-25|dinner|Berkeley College",
+   "2026-12-25|dinner|Branford College",
+   "2026-12-25|dinner|Davenport College",
+   "2026-12-25|dinner|Ezra Stiles College",
+   "2026-12-25|dinner|Grace Hopper College",
+   "2026-12-25|dinner|Jonathan Edwards College",
+   "2026-12-25|dinner|Morse College",
+   "2026-12-25|dinner|Pauli Murray College",
+   "2026-12-25|dinner|Pierson College",
+   "2026-12-25|dinner|Saybrook College",
+   "2026-12-25|dinner|Silliman College",
+   "2026-12-25|dinner|Timothy Dwight College",
+   "2026-12-25|dinner|Trumbull College",
+   "2026-12-25|lunch|Benjamin Franklin College",
+   "2026-12-25|lunch|Berkeley College",
+   "2026-12-25|lunch|Branford College",
+   "2026-12-25|lunch|Charley's Place (School of Management)",
+   "2026-12-25|lunch|Davenport College",
+   "2026-12-25|lunch|Ezra Stiles College",
+   "2026-12-25|lunch|Grace Hopper College",
+   "2026-12-25|lunch|Jonathan Edwards College",
+   "2026-12-25|lunch|Morse College",
+   "2026-12-25|lunch|Pauli Murray College",
+   "2026-12-25|lunch|Pierson College",
+   "2026-12-25|lunch|Saybrook College",
+   "2026-12-25|lunch|Silliman College",
+   "2026-12-25|lunch|The Refectory at Divinity",
+   "2026-12-25|lunch|Timothy Dwight College",
+   "2026-12-25|lunch|Trumbull College",
+   "2026-12-26|dinner|Benjamin Franklin College",
+   "2026-12-26|dinner|Berkeley College",
+   "2026-12-26|dinner|Branford College",
+   "2026-12-26|dinner|Davenport College",
+   "2026-12-26|dinner|Ezra Stiles College",
+   "2026-12-26|dinner|Grace Hopper College",
+   "2026-12-26|dinner|Jonathan Edwards College",
+   "2026-12-26|dinner|Morse College",
+   "2026-12-26|dinner|Pauli Murray College",
+   "2026-12-26|dinner|Pierson College",
+   "2026-12-26|dinner|Saybrook College",
+   "2026-12-26|dinner|Silliman College",
+   "2026-12-26|dinner|Timothy Dwight College",
+   "2026-12-26|dinner|Trumbull College",
+   "2026-12-26|lunch|Benjamin Franklin College",
+   "2026-12-26|lunch|Berkeley College",
+   "2026-12-26|lunch|Branford College",
+   "2026-12-26|lunch|Davenport College",
+   "2026-12-26|lunch|Ezra Stiles College",
+   "2026-12-26|lunch|Grace Hopper College",
+   "2026-12-26|lunch|Jonathan Edwards College",
+   "2026-12-26|lunch|Morse College",
+   "2026-12-26|lunch|Pauli Murray College",
+   "2026-12-26|lunch|Pierson College",
+   "2026-12-26|lunch|Saybrook College",
+   "2026-12-26|lunch|Silliman College",
+   "2026-12-26|lunch|Timothy Dwight College",
+   "2026-12-26|lunch|Trumbull College",
+   "2026-12-27|dinner|Benjamin Franklin College",
+   "2026-12-27|dinner|Berkeley College",
+   "2026-12-27|dinner|Branford College",
+   "2026-12-27|dinner|Davenport College",
+   "2026-12-27|dinner|Ezra Stiles College",
+   "2026-12-27|dinner|Grace Hopper College",
+   "2026-12-27|dinner|Jonathan Edwards College",
+   "2026-12-27|dinner|Morse College",
+   "2026-12-27|dinner|Pauli Murray College",
+   "2026-12-27|dinner|Pierson College",
+   "2026-12-27|dinner|Saybrook College",
+   "2026-12-27|dinner|Silliman College",
+   "2026-12-27|dinner|Timothy Dwight College",
+   "2026-12-27|dinner|Trumbull College",
+   "2026-12-27|lunch|Benjamin Franklin College",
+   "2026-12-27|lunch|Berkeley College",
+   "2026-12-27|lunch|Branford College",
+   "2026-12-27|lunch|Davenport College",
+   "2026-12-27|lunch|Ezra Stiles College",
+   "2026-12-27|lunch|Grace Hopper College",
+   "2026-12-27|lunch|Jonathan Edwards College",
+   "2026-12-27|lunch|Morse College",
+   "2026-12-27|lunch|Pauli Murray College",
+   "2026-12-27|lunch|Pierson College",
+   "2026-12-27|lunch|Saybrook College",
+   "2026-12-27|lunch|Silliman College",
+   "2026-12-27|lunch|Timothy Dwight College",
+   "2026-12-27|lunch|Trumbull College",
+   "2026-12-28|dinner|Benjamin Franklin College",
+   "2026-12-28|dinner|Berkeley College",
+   "2026-12-28|dinner|Branford College",
+   "2026-12-28|dinner|Davenport College",
+   "2026-12-28|dinner|Ezra Stiles College",
+   "2026-12-28|dinner|Grace Hopper College",
+   "2026-12-28|dinner|Jonathan Edwards College",
+   "2026-12-28|dinner|Morse College",
+   "2026-12-28|dinner|Pauli Murray College",
+   "2026-12-28|dinner|Pierson College",
+   "2026-12-28|dinner|Saybrook College",
+   "2026-12-28|dinner|Silliman College",
+   "2026-12-28|dinner|Timothy Dwight College",
+   "2026-12-28|dinner|Trumbull College",
+   "2026-12-28|lunch|Benjamin Franklin College",
+   "2026-12-28|lunch|Berkeley College",
+   "2026-12-28|lunch|Branford College",
+   "2026-12-28|lunch|Charley's Place (School of Management)",
+   "2026-12-28|lunch|Davenport College",
+   "2026-12-28|lunch|Ezra Stiles College",
+   "2026-12-28|lunch|Grace Hopper College",
+   "2026-12-28|lunch|Jonathan Edwards College",
+   "2026-12-28|lunch|Morse College",
+   "2026-12-28|lunch|Pauli Murray College",
+   "2026-12-28|lunch|Pierson College",
+   "2026-12-28|lunch|Saybrook College",
+   "2026-12-28|lunch|Silliman College",
+   "2026-12-28|lunch|The Refectory at Divinity",
+   "2026-12-28|lunch|Timothy Dwight College",
+   "2026-12-28|lunch|Trumbull College",
+   "2026-12-28|lunch|West Campus Café",
+   "2026-12-29|dinner|Benjamin Franklin College",
+   "2026-12-29|dinner|Berkeley College",
+   "2026-12-29|dinner|Branford College",
+   "2026-12-29|dinner|Davenport College",
+   "2026-12-29|dinner|Ezra Stiles College",
+   "2026-12-29|dinner|Grace Hopper College",
+   "2026-12-29|dinner|Jonathan Edwards College",
+   "2026-12-29|dinner|Morse College",
+   "2026-12-29|dinner|Pauli Murray College",
+   "2026-12-29|dinner|Pierson College",
+   "2026-12-29|dinner|Saybrook College",
+   "2026-12-29|dinner|Silliman College",
+   "2026-12-29|dinner|Timothy Dwight College",
+   "2026-12-29|dinner|Trumbull College",
+   "2026-12-29|lunch|Benjamin Franklin College",
+   "2026-12-29|lunch|Berkeley College",
+   "2026-12-29|lunch|Branford College",
+   "2026-12-29|lunch|Charley's Place (School of Management)",
+   "2026-12-29|lunch|Davenport College",
+   "2026-12-29|lunch|Ezra Stiles College",
+   "2026-12-29|lunch|Grace Hopper College",
+   "2026-12-29|lunch|Jonathan Edwards College",
+   "2026-12-29|lunch|Morse College",
+   "2026-12-29|lunch|Pauli Murray College",
+   "2026-12-29|lunch|Pierson College",
+   "2026-12-29|lunch|Saybrook College",
+   "2026-12-29|lunch|Silliman College",
+   "2026-12-29|lunch|The Refectory at Divinity",
+   "2026-12-29|lunch|Timothy Dwight College",
+   "2026-12-29|lunch|Trumbull College",
+   "2026-12-29|lunch|West Campus Café",
+   "2026-12-30|dinner|Benjamin Franklin College",
+   "2026-12-30|dinner|Berkeley College",
+   "2026-12-30|dinner|Branford College",
+   "2026-12-30|dinner|Davenport College",
+   "2026-12-30|dinner|Ezra Stiles College",
+   "2026-12-30|dinner|Grace Hopper College",
+   "2026-12-30|dinner|Jonathan Edwards College",
+   "2026-12-30|dinner|Morse College",
+   "2026-12-30|dinner|Pauli Murray College",
+   "2026-12-30|dinner|Pierson College",
+   "2026-12-30|dinner|Saybrook College",
+   "2026-12-30|dinner|Silliman College",
+   "2026-12-30|dinner|Timothy Dwight College",
+   "2026-12-30|dinner|Trumbull College",
+   "2026-12-30|lunch|Benjamin Franklin College",
+   "2026-12-30|lunch|Berkeley College",
+   "2026-12-30|lunch|Branford College",
+   "2026-12-30|lunch|Charley's Place (School of Management)",
+   "2026-12-30|lunch|Davenport College",
+   "2026-12-30|lunch|Ezra Stiles College",
+   "2026-12-30|lunch|Grace Hopper College",
+   "2026-12-30|lunch|Jonathan Edwards College",
+   "2026-12-30|lunch|Morse College",
+   "2026-12-30|lunch|Pauli Murray College",
+   "2026-12-30|lunch|Pierson College",
+   "2026-12-30|lunch|Saybrook College",
+   "2026-12-30|lunch|Silliman College",
+   "2026-12-30|lunch|The Refectory at Divinity",
+   "2026-12-30|lunch|Timothy Dwight College",
+   "2026-12-30|lunch|Trumbull College",
+   "2026-12-30|lunch|West Campus Café",
+   "2026-12-31|dinner|Benjamin Franklin College",
+   "2026-12-31|dinner|Berkeley College",
+   "2026-12-31|dinner|Branford College",
+   "2026-12-31|dinner|Davenport College",
+   "2026-12-31|dinner|Ezra Stiles College",
+   "2026-12-31|dinner|Grace Hopper College",
+   "2026-12-31|dinner|Jonathan Edwards College",
+   "2026-12-31|dinner|Morse College",
+   "2026-12-31|dinner|Pauli Murray College",
+   "2026-12-31|dinner|Pierson College",
+   "2026-12-31|dinner|Saybrook College",
+   "2026-12-31|dinner|Silliman College",
+   "2026-12-31|dinner|Timothy Dwight College",
+   "2026-12-31|dinner|Trumbull College",
+   "2026-12-31|lunch|Benjamin Franklin College",
+   "2026-12-31|lunch|Berkeley College",
+   "2026-12-31|lunch|Branford College",
+   "2026-12-31|lunch|Charley's Place (School of Management)",
+   "2026-12-31|lunch|Davenport College",
+   "2026-12-31|lunch|Ezra Stiles College",
+   "2026-12-31|lunch|Grace Hopper College",
+   "2026-12-31|lunch|Jonathan Edwards College",
+   "2026-12-31|lunch|Morse College",
+   "2026-12-31|lunch|Pauli Murray College",
+   "2026-12-31|lunch|Pierson College",
+   "2026-12-31|lunch|Saybrook College",
+   "2026-12-31|lunch|Silliman College",
+   "2026-12-31|lunch|The Refectory at Divinity",
+   "2026-12-31|lunch|Timothy Dwight College",
+   "2026-12-31|lunch|Trumbull College",
+   "2026-12-31|lunch|West Campus Café",
+   "2027-01-01|dinner|Benjamin Franklin College",
+   "2027-01-01|dinner|Berkeley College",
+   "2027-01-01|dinner|Branford College",
+   "2027-01-01|dinner|Davenport College",
+   "2027-01-01|dinner|Ezra Stiles College",
+   "2027-01-01|dinner|Grace Hopper College",
+   "2027-01-01|dinner|Jonathan Edwards College",
+   "2027-01-01|dinner|Morse College",
+   "2027-01-01|dinner|Pauli Murray College",
+   "2027-01-01|dinner|Pierson College",
+   "2027-01-01|dinner|Saybrook College",
+   "2027-01-01|dinner|Silliman College",
+   "2027-01-01|dinner|Timothy Dwight College",
+   "2027-01-01|dinner|Trumbull College",
+   "2027-01-01|lunch|Berkeley College",
+   "2027-01-01|lunch|Branford College",
+   "2027-01-01|lunch|Charley's Place (School of Management)",
+   "2027-01-01|lunch|Davenport College",
+   "2027-01-01|lunch|Ezra Stiles College",
+   "2027-01-01|lunch|Grace Hopper College",
+   "2027-01-01|lunch|Jonathan Edwards College",
+   "2027-01-01|lunch|Morse College",
+   "2027-01-01|lunch|Pierson College",
+   "2027-01-01|lunch|Saybrook College",
+   "2027-01-01|lunch|Silliman College",
+   "2027-01-01|lunch|The Refectory at Divinity",
+   "2027-01-01|lunch|Timothy Dwight College",
+   "2027-01-01|lunch|Trumbull College",
+   "2027-01-01|lunch|West Campus Café",
+   "2027-01-02|dinner|Benjamin Franklin College",
+   "2027-01-02|dinner|Berkeley College",
+   "2027-01-02|dinner|Branford College",
+   "2027-01-02|dinner|Davenport College",
+   "2027-01-02|dinner|Ezra Stiles College",
+   "2027-01-02|dinner|Grace Hopper College",
+   "2027-01-02|dinner|Jonathan Edwards College",
+   "2027-01-02|dinner|Morse College",
+   "2027-01-02|dinner|Pauli Murray College",
+   "2027-01-02|dinner|Pierson College",
+   "2027-01-02|dinner|Saybrook College",
+   "2027-01-02|dinner|Silliman College",
+   "2027-01-02|dinner|Timothy Dwight College",
+   "2027-01-02|dinner|Trumbull College",
+   "2027-01-02|lunch|Berkeley College",
+   "2027-01-02|lunch|Branford College",
+   "2027-01-02|lunch|Davenport College",
+   "2027-01-02|lunch|Ezra Stiles College",
+   "2027-01-02|lunch|Grace Hopper College",
+   "2027-01-02|lunch|Jonathan Edwards College",
+   "2027-01-02|lunch|Morse College",
+   "2027-01-02|lunch|Pierson College",
+   "2027-01-02|lunch|Saybrook College",
+   "2027-01-02|lunch|Silliman College",
+   "2027-01-02|lunch|Timothy Dwight College",
+   "2027-01-02|lunch|Trumbull College"
+  ],
+  "meal_schools": {
+   "lunch": [
+    "Benjamin Franklin College",
+    "Berkeley College",
+    "Branford College",
+    "Charley's Place (School of Management)",
+    "Davenport College",
+    "Ezra Stiles College",
+    "Grace Hopper College",
+    "Jonathan Edwards College",
+    "Morse College",
+    "Pauli Murray College",
+    "Pierson College",
+    "Saybrook College",
+    "Silliman College",
+    "The Refectory at Divinity",
+    "Timothy Dwight College",
+    "Trumbull College",
+    "West Campus Café"
+   ],
+   "dinner": [
+    "Benjamin Franklin College",
+    "Berkeley College",
+    "Branford College",
+    "Davenport College",
+    "Ezra Stiles College",
+    "Grace Hopper College",
+    "Jonathan Edwards College",
+    "Morse College",
+    "Pauli Murray College",
+    "Pierson College",
+    "Saybrook College",
+    "Silliman College",
+    "Timothy Dwight College",
+    "Trumbull College"
+   ]
+  },
+  "events_ok": true,
+  "places": {
+   "Benjamin Franklin College": {
+    "address": "90 Prospect Street, New Haven, CT, USA",
+    "lat": 41.3144163,
+    "lng": -72.9251493
+   },
+   "Berkeley College": {
+    "address": "205 Elm Street, New Haven, CT, USA",
+    "lat": 41.3101779,
+    "lng": -72.9282051
+   },
+   "Branford College": {
+    "address": "71 High Street, New Haven, CT, USA",
+    "lat": 41.3091647,
+    "lng": -72.9294212
+   },
+   "Charley's Place (School of Management)": {
+    "address": "165 Whitney Avenue, New Haven, CT, USA",
+    "lat": 41.3149405,
+    "lng": -72.9203459
+   },
+   "Davenport College": {
+    "address": "248 York Street, New Haven, CT, USA",
+    "lat": 41.3102166,
+    "lng": -72.9306811
+   },
+   "Ezra Stiles College": {
+    "address": "304 York Street, New Haven, CT, USA",
+    "lat": 41.3116736,
+    "lng": -72.92948710000002
+   },
+   "Grace Hopper College": {
+    "address": "189 Elm Street, New Haven, CT, USA",
+    "lat": 41.3098043,
+    "lng": -72.9273852
+   },
+   "Jonathan Edwards College": {
+    "address": "68 High Street, New Haven, CT, USA",
+    "lat": 41.3088069,
+    "lng": -72.9301898
+   },
+   "Morse College": {
+    "address": "302 York Street, New Haven, CT, USA",
+    "lat": 41.3127812,
+    "lng": -72.93147669999999
+   },
+   "Pauli Murray College": {
+    "address": "130 Prospect Street, New Haven, CT, USA",
+    "lat": 41.3156933,
+    "lng": -72.9253399
+   },
+   "Pierson College": {
+    "address": "265 Park Street, New Haven, CT, USA",
+    "lat": 41.3106085,
+    "lng": -72.93208899999999
+   },
+   "Saybrook College": {
+    "address": "242 Elm Street, New Haven, CT, USA",
+    "lat": 41.3101876,
+    "lng": -72.9294324
+   },
+   "Silliman College": {
+    "address": "505 College Street, New Haven, CT, USA",
+    "lat": 41.3113503,
+    "lng": -72.9253003
+   },
+   "The Refectory at Divinity": {
+    "address": "409 Prospect Street, New Haven, CT, USA",
+    "lat": 41.32350599999999,
+    "lng": -72.92187919999999
+   },
+   "Timothy Dwight College": {
+    "address": "345 Temple Street, New Haven, CT, USA",
+    "lat": 41.3102706,
+    "lng": -72.92356869999999
+   },
+   "Trumbull College": {
+    "address": "241 Elm Street, New Haven, CT, USA",
+    "lat": 41.310637,
+    "lng": -72.9292676
+   },
+   "West Campus Café": {
+    "address": "800 West Campus Drive, West Haven, CT, USA",
+    "lat": 41.25836460000001,
+    "lng": -72.9892121
+   },
+   "Schwarzman · Commons": {
+    "address": "168 Grove Street, New Haven, CT, USA",
+    "lat": 41.3115564,
+    "lng": -72.926006
+   },
+   "Schwarzman · Ivy": {
+    "address": "168 Grove Street, New Haven, CT, USA",
+    "lat": 41.3115564,
+    "lng": -72.926006
+   },
+   "Schwarzman · Elm": {
+    "address": "168 Grove Street, New Haven, CT, USA",
+    "lat": 41.3115564,
+    "lng": -72.926006
+   },
+   "Schwarzman · The Well": {
+    "address": "168 Grove Street, New Haven, CT, USA",
+    "lat": 41.3115564,
+    "lng": -72.926006
+   },
+   "Steep Café": {
+    "address": "219 Prospect Street, New Haven, CT, USA",
+    "lat": 41.3173271,
+    "lng": -72.922629
+   }
+  },
+  "zh_missing": [
+   "Well Burger"
+  ]
+ },
+ "recs": [
+  {
+   "date": "2026-12-20",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Baked Ziti with Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Tomato Mutti Whole Peeled Canned | Water Tap"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Hummel's Nitrate-Free Hot Dog",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": false,
+   "staple": false,
+   "ing": "Hot Dog Beef Hummel 2 Oz Nitrate Free | Bread Bun Hot Dog White 5.5\" | Oil Salad Canola"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Mother`s Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Spanish | Water Tap"
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Mother`s Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Spanish | Water Tap"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Beef Birria Melt",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Bread Baguette French Soft | Cheese Mozzarella Feather Shred | Cheese Queso OAXACA"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Beef Birria Sandwich",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Cheese Mozzarella Feather Shred | Cheese Queso OAXACA | Bread Baguette French Soft Dairy-Free"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Shrimp Curry Bowl",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp Tempura | Yellow Curry Paste | Coconut Milk"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "lunch",
+   "school": "west-campus",
+   "school_name": "West Campus Café",
+   "dish": "Slow-Cooked Barbequed Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Sauce BBQ Original | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Beef Barbacoa",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Chef's Choice Daily Catch",
+   "cats": [
+    "fish"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Daily Catch"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Cranberry Glazed Salmon with Celeriac Slaw",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Concentrate Cranberry Juice Base | Mustard Whole Grain"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Cranberry Glazed Salmon with Celeriac Slaw",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Concentrate Cranberry Juice Base | Mustard Whole Grain"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-21",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Pierson Lemon Herb Salmon 11-18-26",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Salmon | Lemon | Thyme"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Beef Machaca Brisket Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Beef Machaca Brisket Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Beef Machaca Brisket Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Braised Beef Brisket Machaca",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Braised Beef Brisket Machaca",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-22",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Yale Beef Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar Sliced"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Miso-Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Paste Miso Red | Wine Cooking Rice Mirin Sweet*"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Miso-Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Paste Miso Red | Wine Cooking Rice Mirin Sweet*"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Miso-Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Paste Miso Red | Wine Cooking Rice Mirin Sweet*"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Flounder Francaise",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Flounder 5oz Frozen | Flour All Purpose | Egg Liquid Whole Cage Free"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Flounder Francaise",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Flounder 5oz Frozen | Flour All Purpose | Egg Liquid Whole Cage Free"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Flounder Francaise",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Flounder 5oz Frozen | Flour All Purpose | Egg Liquid Whole Cage Free"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Flounder Francaise",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Flounder 5oz Frozen | Flour All Purpose | Egg Liquid Whole Cage Free"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Flounder Francaise",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Flounder 5oz Frozen | Flour All Purpose | Egg Liquid Whole Cage Free"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Mojo Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Vinegar Wine White Bulk | Juice Orange Gallon"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Mojo Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Vinegar Wine White Bulk | Juice Orange Gallon"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Mojo Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Vinegar Wine White Bulk | Juice Orange Gallon"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Mojo Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Vinegar Wine White Bulk | Juice Orange Gallon"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Mojo Beef",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Vinegar Wine White Bulk | Juice Orange Gallon"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-23",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Montreal-Spiced Flank Steak",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Flank Steak Fresh 193 | Spice Steak Montreal Seasoning | Oil Olive and Canola Blend"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "Slow-Cooked Barbequed Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Sauce BBQ Original | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Herb and Honey Roasted Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Honey Clover | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Herb and Honey Roasted Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Honey Clover | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Herb and Honey Roasted Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Honey Clover | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Herb and Honey Roasted Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Honey Clover | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Herb and Honey Roasted Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Honey Clover | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Shrimp Singapore Fried Noodles",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Noodle Rice Pad Thai | Shrimp 71-90 Ct P+D Tail Off Raw Frz | Onion Spanish"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Shrimp Singapore Fried Noodles",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Noodle Rice Pad Thai | Shrimp 71-90 Ct P+D Tail Off Raw Frz | Onion Spanish"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Shrimp Singapore Fried Noodles",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Noodle Rice Pad Thai | Shrimp 71-90 Ct P+D Tail Off Raw Frz | Onion Spanish"
+  },
+  {
+   "date": "2026-12-24",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Shrimp Singapore Fried Noodles",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Noodle Rice Pad Thai | Shrimp 71-90 Ct P+D Tail Off Raw Frz | Onion Spanish"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Cornmeal-Crusted Shrimp Po' Boy",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Bread Baguette French Soft | Tomato 6x6 Red"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "New England Clam Chowder",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Soup NE Clam Chowder GF Kettle Cuisine"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Bacon Jam Pub Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar White Aged Sharp Sliced"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Bacon Jam Pub Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar White Aged Sharp Sliced"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Bacon Jam Pub Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar White Aged Sharp Sliced"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Bacon Jam Pub Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar White Aged Sharp Sliced"
+  },
+  {
+   "date": "2026-12-25",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Bacon Jam Pub Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "ingredients",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Cheese Cheddar White Aged Sharp Sliced"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2026-12-26",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "lunch",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Scrambled Eggs with Smoked Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Egg Liquid Whole Cage Free | Fish Salmon Smoked Cold Sliced Frozen | Herb Chive Fresh"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-27",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Beef and Chicken Meatballs with Pomodoro",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Sauce Tomato | Meatball Beef Chicken Cooked Halal | Water Tap"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Barbecue Beef Brisket Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Bread Baguette French Soft Dairy-Free | Beef Brisket 120 | Cabbage Green Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Beef Meatball Grinder",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Meatball Beef Chicken Cooked Halal | Bread Baguette French Soft Dairy-Free | Cheese Provolone Sliced"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "Stir-Fried Sweet Potato Noodles 'Japchae' with Bulgogi Beef and Vegetables",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Cabbage Green Shredded | Noodle Sweet Potato Dry"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "west-campus",
+   "school_name": "West Campus Café",
+   "dish": "Stir-Fried Sweet Potato Noodles 'Japchae' with Bulgogi Beef and Vegetables",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Cabbage Green Shredded | Noodle Sweet Potato Dry"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Tuna Poke Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish tuna Ahi Poke | Water Tap | Carrot Shredded"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Crispy Baja Fish Tacos with Cilantro Lime Crema",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Beer Battered 2oz | Cabbage Green Shredded | Salsa Pico de Gallo"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Crispy Baja Fish Tacos with Cilantro Lime Crema",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Beer Battered 2oz | Cabbage Green Shredded | Salsa Pico de Gallo"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Crispy Baja Fish Tacos with Cilantro Lime Crema",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Beer Battered 2oz | Cabbage Green Shredded | Salsa Pico de Gallo"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Crispy Baja Fish Tacos with Cilantro Lime Crema",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Beer Battered 2oz | Cabbage Green Shredded | Salsa Pico de Gallo"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Crispy Baja Fish Tacos with Cilantro Lime Crema",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Beer Battered 2oz | Cabbage Green Shredded | Salsa Pico de Gallo"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Fried Beer-Battered Cod",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cod Fillet Beer Battered 3oz | Shortening Frying Canola Liquid | Lemon Fresh"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Lomo Saltado",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Sirloin Steak Tips Frozen HALAL | Potato French Fries Shoestring | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Lomo Saltado",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Sirloin Steak Tips Frozen HALAL | Potato French Fries Shoestring | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Lomo Saltado",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Sirloin Steak Tips Frozen HALAL | Potato French Fries Shoestring | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Lomo Saltado",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Sirloin Steak Tips Frozen HALAL | Potato French Fries Shoestring | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-28",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Lomo Saltado",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Sirloin Steak Tips Frozen HALAL | Potato French Fries Shoestring | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Beef Machaca Brisket Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Beef Machaca Brisket Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Onion Yellow Diced 0.25 In | Tomato Mutti Whole Peeled Canned"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Ground Beef Tacos",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Ground Grass-Fed 80-20 Bulk | Sauce Enchilada Red | Shell Tostada Yellow Corn )"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Yuzu Salmon Bowl",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Yuzu Wasabi | Rice Jasmine"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Shrimp Green Curry Stir Fry",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Milk Coconut | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Shrimp Green Curry Stir Fry",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Milk Coconut | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Shrimp Green Curry Stir Fry",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Milk Coconut | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Shrimp Green Curry Stir Fry",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Milk Coconut | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Shrimp Green Curry Stir Fry",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Milk Coconut | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-29",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Teriyaki Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sauce Teriyaki Kikkoman | Juice Orange Conc 100% Frz"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Beef Birria Sandwich",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Cheese Mozzarella Feather Shred | Cheese Queso OAXACA | Bread Baguette French Soft Dairy-Free"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Miso-Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Paste Miso Red | Wine Cooking Rice Mirin Sweet*"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Miso-Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Paste Miso Red | Wine Cooking Rice Mirin Sweet*"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "Roasted New England Cod with Peppers, Onions, Tomatoes",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Tomato Whole Peeled Canned Organic | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "lunch",
+   "school": "west-campus",
+   "school_name": "West Campus Café",
+   "dish": "Roasted New England Cod with Peppers, Onions, Tomatoes",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Tomato Whole Peeled Canned Organic | Onion Red Julienne 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Beef Barbacoa",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Beef Barbacoa",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Beef Barbacoa",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Beef Barbacoa",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Chuck Roll Bnls Raw Grass Fed | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-30",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Honey Chipotle Glazed Salmon",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Salmon Fillet Fresh Skin On | Sugar Brown Light | Honey"
+  },
+  {
+   "date": "2026-12-31",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-31",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-31",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-31",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2026-12-31",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Beef Stroganoff",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Beef Stew Meat 1 in Frz | Water Tap | Onion Yellow Diced 0.25 In"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Bang Bang Shrimp",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Mayonnaise Vegan | Sauce Chili Sweet"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Cornmeal-Crusted Shrimp Po' Boy",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "SHRIMP 31-35 BTTRD CRISPY | Bread Baguette French Soft | Tomato 6x6 Red"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "divinity",
+   "school_name": "The Refectory at Divinity",
+   "dish": "New England Clam Chowder",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Soup NE Clam Chowder GF Kettle Cuisine"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Oklahoma-Style Beef Burger",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Patty Ground Grass Fed 80/20 4 OZ | Bread Bun Potato Martin's Hamburger | Dressing Honey Mustard"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "lunch",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Roasted Cod Fish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Cod Pacific Wild Bnls Sknls Frz | Breadcrumb Panko Rice only | Oil Salad Canola"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "benjamin-franklin-college",
+   "school_name": "Benjamin Franklin College",
+   "dish": "Blackened Wild Catfish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Catfish Fillet Farmed Fresh | Seasoning Cajun Bulk | Mayonnaise Vegan"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "pauli-murray-college",
+   "school_name": "Pauli Murray College",
+   "dish": "Blackened Wild Catfish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Catfish Fillet Farmed Fresh | Seasoning Cajun Bulk | Mayonnaise Vegan"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "silliman-college",
+   "school_name": "Silliman College",
+   "dish": "Blackened Wild Catfish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Catfish Fillet Farmed Fresh | Seasoning Cajun Bulk | Mayonnaise Vegan"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "timothy-dwight-college",
+   "school_name": "Timothy Dwight College",
+   "dish": "Blackened Wild Catfish",
+   "cats": [
+    "fish"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Fish Catfish Fillet Farmed Fresh | Seasoning Cajun Bulk | Mayonnaise Vegan"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "berkeley-college",
+   "school_name": "Berkeley College",
+   "dish": "Garlic and Chili Spiced Shrimp with Green Beans",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Bean Green Clipped | Spice Chili Crisp Oil"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "ezra-stiles-college",
+   "school_name": "Ezra Stiles College",
+   "dish": "Garlic and Chili Spiced Shrimp with Green Beans",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Bean Green Clipped | Spice Chili Crisp Oil"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "hopper-college",
+   "school_name": "Grace Hopper College",
+   "dish": "Garlic and Chili Spiced Shrimp with Green Beans",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Bean Green Clipped | Spice Chili Crisp Oil"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "morse-college",
+   "school_name": "Morse College",
+   "dish": "Garlic and Chili Spiced Shrimp with Green Beans",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Bean Green Clipped | Spice Chili Crisp Oil"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "trumbull-college",
+   "school_name": "Trumbull College",
+   "dish": "Garlic and Chili Spiced Shrimp with Green Beans",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": true,
+   "staple": false,
+   "ing": "Shrimp 31-40 Shell Off Frz | Bean Green Clipped | Spice Chili Crisp Oil"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2027-01-01",
+   "meal": "dinner",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Shrimp and Grits",
+   "cats": [
+    "shrimp"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Water Tap | Shrimp 31-40 Shell Off Frz | Cheese Cheddar Mild White Feather Shred"
+  },
+  {
+   "date": "2027-01-02",
+   "meal": "lunch",
+   "school": "branford-college",
+   "school_name": "Branford College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2027-01-02",
+   "meal": "lunch",
+   "school": "davenport-college",
+   "school_name": "Davenport College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2027-01-02",
+   "meal": "lunch",
+   "school": "jonathan-edwards-college",
+   "school_name": "Jonathan Edwards College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2027-01-02",
+   "meal": "lunch",
+   "school": "pierson-college",
+   "school_name": "Pierson College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  },
+  {
+   "date": "2027-01-02",
+   "meal": "lunch",
+   "school": "saybrook-college",
+   "school_name": "Saybrook College",
+   "dish": "Espresso Spice Rubbed Beef Brisket",
+   "cats": [
+    "beef"
+   ],
+   "src": "name",
+   "main": false,
+   "staple": false,
+   "ing": "Beef Brisket 120 | Seasoning Cowboy Dust Espresso Chili Rub | Spice Salt Kosher Bulk"
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-22",
+   "start": "12:00",
+   "end": "14:00",
+   "title": "GPSS Jingle and Mingle Holiday hangout",
+   "where": "__login__",
+   "url": "https://yaleconnect.yale.edu/rsvp?id=2341061",
+   "word": "hot chocolate",
+   "snippet": "We’re bringing the holiday spirit to campus with good food, hot chocolate, gifts, laughter, and great company.",
+   "src": "YaleConnect",
+   "paid": false,
+   "host": "Graduate and Professional Student Senate (GPSS)",
+   "audience": "",
+   "limited": false
+  },
+  {
+   "date": "2026-12-23",
+   "start": "19:00",
+   "end": "21:00",
+   "title": "WIP+ Study Hall",
+   "where": "__login__",
+   "url": "https://yaleconnect.yale.edu/rsvp?id=2331868",
+   "word": "snacks",
+   "snippet": "And we provide snacks!",
+   "src": "YaleConnect",
+   "paid": false,
+   "host": "Women and Gender Minorities in Physics",
+   "audience": "",
+   "limited": true
+  }
+ ]
+}
