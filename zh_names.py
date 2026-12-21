@@ -15,6 +15,16 @@ DISHES = {
     "beef stroganoff": "俄式酸奶油炖牛肉",
     "beef pizzaiola": "意式番茄炖牛肉",
     "lomo saltado": "秘鲁炒牛柳配薯条",
+    "beef lomo saltado": "秘鲁炒牛柳配薯条",
+    "chopped cheese": "纽约碎牛肉芝士堡",
+    "beef chopped cheese": "纽约碎牛肉芝士堡",
+    "loaded chopped cheese fries": "满料碎牛肉芝士薯条",
+    "roast beef and gouda sandwich": "烤牛肉高达芝士三明治",
+    "shrimp curry bowl": "咖喱虾饭",
+    "ysc poke bowl spicy salmon": "香辣三文鱼波奇饭",
+    "ysc poke bowl spicy tuna": "香辣金枪鱼波奇饭",
+    "ysc poke bowl classic salmon": "经典三文鱼波奇饭",
+    "ysc poke bowl classic tuna": "经典金枪鱼波奇饭",
     "beef barbacoa": "墨西哥慢炖牛肉",
     "beef birria melt": "墨西哥炖牛肉芝士烤三明治",
     "beef birria sandwich": "墨西哥炖牛肉三明治",
@@ -223,7 +233,7 @@ WORDS = {
     "honey": "蜂蜜", "ginger": "姜", "sesame": "芝麻", "soy": "酱油", "teriyaki": "照烧", "miso": "味噌",
     "white miso": "白味噌", "chermoula": "北非香草酱", "turkish": "土耳其",
     "lebanese": "黎巴嫩", "persian": "波斯", "spanish": "西班牙", "french": "法式", "cantonese": "粤式",
-    "pickled": "腌", "provolone": "波罗伏洛芝士", "mozzarella": "马苏里拉芝士", "cheddar": "切达芝士",
+    "pickled": "腌", "veggie": "蔬菜", "gouda": "高达芝士", "gluten free": "无麸质", "dairy free": "无乳制品", "halal": "清真", "provolone": "波罗伏洛芝士", "mozzarella": "马苏里拉芝士", "cheddar": "切达芝士",
     "green beans": "四季豆", "bok choy": "小白菜", "eggplant": "茄子", "zucchini": "西葫芦", "asparagus": "芦笋",
     "curry": "咖喱", "green curry": "青咖喱", "red curry": "红咖喱", "yellow curry": "黄咖喱", "coconut": "椰香",
     "pesto": "青酱", "cajun": "卡真", "creole": "克里奥尔", "jerk": "牙买加香辣", "tandoori": "唐杜里",
@@ -273,7 +283,7 @@ WORDS = {
     "fajitas": "法士达", "tzatziki": "希腊酸奶黄瓜酱", "hummus": "鹰嘴豆泥", "rice pilaf": "抓饭",
     "couscous": "古斯米", "quinoa": "藜麦", "polenta": "玉米糊", "mashed potatoes": "土豆泥", "nachos": "玉米片", "lettuce wraps": "生菜包",
 }
-SKIP = {"the", "a", "of", "&", "and"}
+SKIP = {"the", "a", "of", "&", "and", "ysc", "fresko"}  # 品牌名、前缀直接跳过
 JOIN = {"with", "w", "over", "on", "atop", "served", "topped", "in"}  # 「主菜 配 配菜」
 
 
