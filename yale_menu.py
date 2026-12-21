@@ -859,6 +859,16 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 thead th{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
 tbody th{font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
 td.dn{border-left:1px solid var(--line)}
+td.multi{background:color-mix(in srgb,var(--shrimp) 15%,transparent);box-shadow:inset 0 0 0 2px var(--shrimp)}
+.combo{border:2px solid var(--shrimp);background:color-mix(in srgb,var(--shrimp) 9%,var(--card));padding:9px 12px;margin-bottom:10px}
+.combo .ct{font-weight:800;font-size:15px;margin-bottom:4px}
+.combo .cr{font-size:14px;line-height:1.55;padding:3px 0}
+.combo .cr+.cr{border-top:1px dashed color-mix(in srgb,var(--shrimp) 35%,transparent)}
+.combo .cr .pl,.combo .cr .cn{font-weight:700}
+.combo .cr .ic{width:20px;height:20px;vertical-align:-5px;margin-right:1px}
+.combo .dl2{color:var(--mut)}
+.multi{font-weight:700;color:var(--ink)}
+.mx{display:inline-block;background:var(--shrimp);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:2px 5px;border-radius:9px;margin-left:3px;vertical-align:2px}
 .legend{color:var(--mut);font-size:14px;margin:6px 0 14px}
 </style>
 <section id="grid" class="wrap">
@@ -897,7 +907,8 @@ zh:{name:"中文",title:"耶鲁食堂硬菜雷达",
  j_menu:"菜单",j_retail:"零售餐厅",j_food:"Free food",j_rep:"学院口碑",j_grid:"按学院看",
  h_menu:"逐日 · 午餐 vs 晚餐",today_tag:"今天",closed_all:"Closed · 全部关门",closed_one:"Closed",closed_list:"Closed：",
  by_ing:"按配料识别",ing:"主要配料：",no_match:"没有符合条件的菜。",
- h_grid:"按学院看",grid_legend:"每格的小头像是该学院当天这一餐出现的硬菜：鱼、虾、牛头、羊头；灰色问号是待确认。鼠标悬停看菜名，点学院名字打开地图导航。",th_college:"学院",
+ h_grid:"按学院看",grid_legend:"每格的小头像是该学院当天这一餐出现的硬菜：鱼、虾、牛头、羊头；灰色问号是待确认。鼠标悬停看菜名，点学院名字打开地图导航。橙色框的格子表示这一顿有 2 道及以上硬菜。",th_college:"学院",
+ combo:"🔥 这一顿有不止一道硬菜",combo_tip:"同一个学院同一顿有好几道硬菜，可以一次吃两样",
  map_title:n=>`在地图上打开 ${n}`,img_title:"点开看谷歌图片里长什么样",map_link:"📍 地图",no_rating:"还没有人评价",
  s_rating:"你的评价",s_good:"👍 好吃",s_bad:"👎 踩雷",s_where:"在哪个学院吃的？",s_comment:"一句短评（可不填，最多 140 字）",
  s_ph:"比如：很嫩 / 太咸 / 肉有点柴",s_cancel:"取消",s_submit:"提交",s_pick:"先选一下是在哪个学院吃的",
@@ -930,7 +941,8 @@ en:{name:"English",title:"Yale Dining Protein Radar",
  j_menu:"Menu",j_retail:"Retail",j_food:"Free food",j_rep:"Ratings",j_grid:"By college",
  h_menu:"Day by day · lunch vs dinner",today_tag:"today",closed_all:"All closed",closed_one:"Closed",closed_list:"Closed: ",
  by_ing:"from ingredients",ing:"Main ingredients: ",no_match:"Nothing matches these filters.",
- h_grid:"By college",grid_legend:"Each icon is a protein that college serves at that meal (fish, shrimp, cow, sheep; grey ? = unconfirmed). Hover for dish names; tap a college name to open the map.",th_college:"College",
+ h_grid:"By college",grid_legend:"Each icon is a protein that college serves at that meal (fish, shrimp, cow, sheep; grey ? = unconfirmed). Hover for dish names; tap a college name to open the map. Orange-outlined cells have 2+ dishes at that meal.",th_college:"College",
+ combo:"🔥 More than one pick here",combo_tip:"These colleges serve several of these dishes at the same meal",
  map_title:n=>`Open ${n} in Maps`,img_title:"See photos on Google Images",map_link:"📍 Map",no_rating:"No ratings yet",
  s_rating:"Your rating",s_good:"👍 Good",s_bad:"👎 Skip it",s_where:"Which college did you eat at?",s_comment:"Short comment (optional, max 140 characters)",
  s_ph:"e.g. tender / too salty / a bit dry",s_cancel:"Cancel",s_submit:"Submit",s_pick:"Pick the college first",
@@ -1102,15 +1114,20 @@ function render(){
       const ms=(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]||DATA.meta.schools).filter(s=>!st.college||s===st.college);
       const shut=OPEN?ms.filter(s=>!OPEN.has(`${d}|${m}|${s}`)):[];
       if(OPEN&&ms.length&&shut.length===ms.length)return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3><span class="closed">${esc(st.college?t("closed_one"):t("closed_all"))}</span></div>`;
+      // 同一学院同一顿有 ≥2 道硬菜
+      const per=new Map();items.forEach(([n,v])=>v.s.forEach(s=>{if(!per.has(s))per.set(s,[]);per.get(s).push([n,v])}));
+      const multi=new Map([...per].filter(([s,l])=>l.length>=2).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])));
+      const comboHtml=multi.size?`<div class="combo" title="${esc(t("combo_tip"))}"><div class="ct">${esc(t("combo"))}</div>${[...multi].map(([s,l])=>`<div class="cr">${mapUrl(s)?place(s):`<span class="cn">${esc(short(s))}</span>`}<span class="mx">×${l.length}</span> ${l.map(([n,v])=>`${v.cats.map(k=>ic(k)).join("")}<span class="dl2">${esc(zhOf(n)||n)}</span>`).join("；")}</div>`).join("")}</div>`:"";
+      const schoolH=s=>multi.has(s)?`<span class="multi">${place(s)}<span class="mx">×${multi.get(s).length}</span></span>`:place(s);
       const shutHtml=shut.length?`<div class="cl"><b>${esc(t("closed_list"))}</b>${shut.map(s=>esc(short(s))).join(" · ")}</div>`:"";
-      return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3>${shutHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc(t("ing")+v.ing)}"`:""}><div class="t">${v.cats.map(tagHtml).join("")}${dishH(n)}</div><div class="s">${v.s.size===DATA.meta.schools.length?`<em>${esc(t("all_colleges"))}</em>`:[...v.s].sort().map(place).join(" · ")}${v.src==="ingredients"?" · "+esc(t("by_ing")):""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
+      return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3>${shutHtml}${comboHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc(t("ing")+v.ing)}"`:""}><div class="t">${v.cats.map(tagHtml).join("")}${dishH(n)}</div><div class="s">${v.s.size===DATA.meta.schools.length?`<em>${esc(t("all_colleges"))}</em>`:[...v.s].sort().map(schoolH).join(" · ")}${v.src==="ingredients"?" · "+esc(t("by_ing")):""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
     }).join("");
     return `<div class="day${d===tday?" today":""}${meals.length<2?" one":""}">${dayHead(d)}${cols}</div>`;
   }).join("")||`<p class="none">${esc(t("no_match"))}</p>`;
 
   const schools=st.college?[st.college]:DATA.meta.schools;
   const head=`<thead><tr><th>${esc(t("th_college"))}</th>${days.map(d=>meals.map((m,i)=>`<th class="${i?"":"dn"}">${t("md",pd(d))} ${esc(t("mealShort_"+m))}</th>`).join("")).join("")}</tr></thead>`;
-  const body=schools.map(s=>`<tr><th>${place(s)}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":esc(t("closed_one"))}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));return `<td class="${i?"":"dn"}" title="${esc(rs.map(r=>clean(r.dish)+(zhOf(r.dish)?" "+zhOf(r.dish):"")).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
+  const body=schools.map(s=>`<tr><th>${place(s)}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":esc(t("closed_one"))}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));const nd=new Set(rs.map(r=>clean(r.dish))).size;return `<td class="${i?"":"dn"}${nd>=2?" multi":""}" title="${esc(rs.map(r=>clean(r.dish)+(zhOf(r.dish)?" "+zhOf(r.dish):"")).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
   $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
   renderRetail();
   renderFood();
