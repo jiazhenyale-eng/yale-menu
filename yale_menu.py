@@ -1066,7 +1066,7 @@ async function submitSheet(){
   $("#shgo").disabled=true;
   try{await fetch(FORM.post,{method:"POST",mode:"no-cors",body:p});
     MINE[fkey(SH.c,SH.dish)]=SH.v;try{localStorage.setItem("ym-votes",JSON.stringify(MINE))}catch(e){}
-    $("#sheet").classList.remove("on");toast(t("s_thanks"));render();
+    gc("提交评价",SH.v);$("#sheet").classList.remove("on");toast(t("s_thanks"));render();
   }catch(e){toast(t("s_fail"))}
   $("#shgo").disabled=false;
 }
@@ -1148,6 +1148,16 @@ function renderFood(){
   $("#foodlist").innerHTML=days.length?days.map(d=>`<div class="fday${d===tday?" today":""}">${dayHead(d)}<div>${evs.filter(e=>e.date===d).map(e=>`<div class="ev"><div class="tm">${esc(e.start)}${e.end?"–"+esc(e.end):""}</div><div>${e.url&&/^https?:\/\//.test(e.url)?`<a href="${esc(e.url)}">${esc(e.title)}</a>`:`<b>${esc(e.title)}</b>`}<span class="src">${esc(e.src)}</span>${e.paid?`<span class="paid">${esc(t("f_paid"))}</span>`:""}<div class="host">${esc(t("f_host"))}<b>${esc(e.host||t("f_host_none"))}</b>${e.limited?`<span class="lim">${esc(t("f_limited"))}</span>`:""}</div>${e.audience?`<div class="aud">${esc(t("f_aud"))}${esc(audTxt(e.audience))}</div>`:""}<div class="w">${esc(whereTxt(e.where))}</div><q>${hl(e.snippet,e.word)}</q></div></div>`).join("")}</div></div>`).join(""):`<p class="none">${esc(t("f_empty",rangeWord(),st.range==="week"))}</p>`;
 }
 
+// 统计哪些功能被点（只记功能名和学院/菜名，不记任何个人信息）
+const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:String(title||"").slice(0,80),event:true})}catch(x){}};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a");
+  if(a&&(a.classList.contains("pl")||a.classList.contains("maplink")))gc("点地图",a.closest(".rcard")?a.closest(".rcard").querySelector("h3").firstChild.textContent:a.textContent);
+  else if(a&&a.classList.contains("dl"))gc("点菜名看图片",a.textContent);
+  else if(a&&a.closest("#foodlist"))gc("点活动链接",a.textContent);
+  else if(e.target.id==="langbtn")gc("切换语言",e.target.dataset.to);
+  else if(e.target.closest("[data-r]"))gc("切换日期范围",e.target.closest("[data-r]").dataset.r);
+},true);
 document.addEventListener("click",e=>{
   const vb=e.target.closest(".vb");if(vb){openSheet(vb);return}
   const sv=e.target.closest("[data-sv]");if(sv){SH.v=sv.dataset.sv;drawSheet();return}
@@ -1168,6 +1178,11 @@ render();
 addEventListener("claude:export",e=>e.detail.setRows("#tbl",DATA.recs.filter(vis).map(r=>({date:r.date,meal:MEALn(r.meal),college:short(r.school_name),dish:clean(r.dish),type:r.cats.map(CNn).join("/")}))));
 }
 </script>
+<script>
+// GoatCounter 访问统计（不用 cookie）。路径只记 /yale-menu/，忽略 ?lang= 之类参数
+window.goatcounter={path:function(){return location.pathname}};
+</script>
+<script data-goatcounter="https://jiazhenyaleeng.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
