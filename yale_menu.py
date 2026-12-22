@@ -643,7 +643,9 @@ def main():
             "schools": sorted({s["name"] for s, *_ in results}), "include_all": a.all,
             "open": sorted(open_keys), "meal_schools": {k: sorted(v) for k, v in meal_schools.items()},
             "events_ok": not a.offline and not a.no_events and len(ev_errs) < 2,
-            "places": places, "hours": hours}
+            "places": places, "hours": hours,
+            "menus": {**{s["name"]: s["slug"] for s, *_ in results},
+                      **{r["outlet"]: f'{r["slug"]}/{r["menu"]}' for r in retail_menus}}}
     meta["zh_missing"] = zh_map(recs, retail)[1][:200]
     if meta["zh_missing"]:
         print(f"没有中文名的菜 {len(meta['zh_missing'])} 道: " + "; ".join(meta["zh_missing"][:40]), file=sys.stderr)
