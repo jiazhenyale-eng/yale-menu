@@ -560,6 +560,20 @@ def render_html(recs, meta, events=None, fb=None, fbcol=None, retail=None):
     return TEMPLATE.replace("/*__DATA__*/null", payload)
 
 
+def trust_calendar(hours, open_keys, meal_schools):
+    """官方日历写了几点到几点开的，就算菜单被撤掉也算开门；返回这些“开门但没菜单”的餐次"""
+    import yale_hours
+    for m in ("lunch", "dinner"):
+        meal_schools[m] |= set(yale_hours.RESIDENTIAL)      # 菜单类型被整个撤掉时，学院也不能从名单里消失
+    shut, extra = set(hours.get("closed") or []), []
+    for k in hours.get("notes") or {}:
+        _, m, s = k.split("|")
+        if m in meal_schools and s in meal_schools[m] and k not in shut and k not in open_keys:
+            extra.append(k)
+    open_keys.update(extra)
+    return sorted(extra)
+
+
 def main():
     ap = argparse.ArgumentParser(description="耶鲁食堂硬菜雷达")
     ap.add_argument("--date", help="哪一周（任一天，YYYY-MM-DD），默认今天")
@@ -627,6 +641,9 @@ def main():
         n0 = len(recs)
         open_keys -= shut
         recs = [r for r in recs if f'{r["date"]}|{r["meal"]}|{r["school_name"]}' not in shut]
+        hours["nomenu"] = trust_calendar(hours, open_keys, meal_schools)
+        if hours["nomenu"]:
+            print(f"日历写了开门、但没有菜单的 {len(hours['nomenu'])} 个餐次: " + ", ".join(hours["nomenu"]), file=sys.stderr)
         for o in retail_rows:
             retail_rows[o] = [r for r in retail_rows[o] if f'{r["date"]}|retail|{o}' not in shut]
         print(f"按官方日历去掉 {len(stale)} 个关门的餐次、{n0 - len(recs)} 条硬菜", file=sys.stderr)
@@ -927,7 +944,7 @@ zh:{name:"中文",title:"耶鲁食堂硬菜雷达",
  dy_all:(d,s)=>`${d}${s}。下面按学院列出具体菜名。`,dy_empty:d=>`${d}开门的食堂没有鱼、虾、牛、羊。可以切到「未来 7 天」看看。`,dy_shut:(d,x)=>`${d}午餐和晚餐，食堂都关门。${x?`学院食堂关到 ${x}。`:""}`,dy_nomenu:d=>`${d}的菜单还没有发布。`,nomenu:"暂无菜单",
  all:"全部",all_colleges:"全部学院",r_today:"今天",r_tomorrow:"明天",r_week:"未来 7 天",
  j_menu:"菜单",j_retail:"零售餐厅",j_food:"Free food",j_rep:"学院口碑",j_grid:"按学院看",
- h_menu:"逐日 · 午餐 vs 晚餐",today_tag:"今天",closed_all:"Closed · 全部关门",closed_one:"Closed",closed_list:"Closed：",
+ h_menu:"逐日 · 午餐 vs 晚餐",today_tag:"今天",closed_all:"Closed · 全部关门",closed_one:"Closed",closed_list:"Closed：",miss_list:"没查到菜单，开不开请看官网：",openno_list:"开门，但菜单没公布：",
  brk:(w,a,b)=>`${w}：${a}–${b} 全部关门`,brk_res:"学院食堂",brk_ret:"零售餐厅（Commons、Elm、Ivy、Steep、SOM 等）",brk_t:"假期关门",hr_adj:"官方调整了时间：",hr_go:"（只能外带）",hr_tr:"只限本院学生：",cal_link:"看官方日历",cal_other:"官方通知：",
  cal_bad:d=>d?`这次没读到官方日历，关门信息是 ${d} 读到的，去之前请再确认一下。`:"没读到官方日历，关门信息可能不准，去之前请再确认一下。",
  by_ing:"按配料识别",ing:"主要配料：",no_match:"没有符合条件的菜。",
@@ -948,7 +965,7 @@ zh:{name:"中文",title:"耶鲁食堂硬菜雷达",
  f_paid:"可能收费",f_host:"主办：",f_host_none:"未注明",f_limited:"可能限定人群",f_aud:"面向：",f_where_none:"地点见活动页",
  f_login:"登录 YaleConnect 查看地点",f_public:"对公众开放",
  f_empty:(r,wk)=>`${r}的活动介绍里没找到提供食物的说明${wk?"。假期期间活动会少很多":"，可以切到「未来 7 天」看看"}。`,
- foot:(g,off,all)=>`<p>数据来自 Yale Hospitality 的 Nutrislice 菜单接口，生成于 ${g}${off?"（本页只用了每餐的主菜摘要，没有读配料）":""}。</p><p>判断方法：先看菜名里的关键词（salmon、shrimp、beef、lamb 等），菜名看不出来时再看排在最前面的两种配料；名字带 vegan、meatless、plant-spired、Impossible、Gardein 之类的素食替代品不算${all?"":"；每天都有的常设菜（比如汉堡档口）默认不算"}。“待确认”是名字看不出用什么肉的菜，用脚本实时抓取时会按配料自动归类。</p><p>“Closed”以 Yale Hospitality 官方日历为准，日历写了关门就算关门；同一顿别家有菜单、只有它没有的，也标 Closed。大家都还没有菜单的，标“暂无菜单”。日期和时间都按纽黑文时间。</p><p>菜名旁边的中文是按词典自动翻译的，仅供参考；点英文菜名会在新标签页打开谷歌图片。</p><p>食堂可能临时换菜，以现场为准。</p>`},
+ foot:(g,off,all)=>`<p>数据来自 Yale Hospitality 的 Nutrislice 菜单接口，生成于 ${g}${off?"（本页只用了每餐的主菜摘要，没有读配料）":""}。</p><p>判断方法：先看菜名里的关键词（salmon、shrimp、beef、lamb 等），菜名看不出来时再看排在最前面的两种配料；名字带 vegan、meatless、plant-spired、Impossible、Gardein 之类的素食替代品不算${all?"":"；每天都有的常设菜（比如汉堡档口）默认不算"}。“待确认”是名字看不出用什么肉的菜，用脚本实时抓取时会按配料自动归类。</p><p>“Closed”以 Yale Hospitality 官方日历为准，日历写了关门就算关门；按常规时间该开、但没查到菜单的，标“暂无菜单”，去之前请看官网。日期和时间都按纽黑文时间。</p><p>菜名旁边的中文是按词典自动翻译的，仅供参考；点英文菜名会在新标签页打开谷歌图片。</p><p>食堂可能临时换菜，以现场为准。</p>`},
 en:{name:"English",title:"Yale Dining Protein Radar",
  cat_fish:"Fish",cat_shrimp:"Shrimp & seafood",cat_beef:"Beef",cat_lamb:"Lamb",cat_unknown:"Unconfirmed",cat_other:"Other",cat_food:"free food",
  meal_lunch:"Lunch",meal_dinner:"Dinner",meal_retail:"Retail",mealShort_lunch:"L",mealShort_dinner:"D",
@@ -963,7 +980,7 @@ en:{name:"English",title:"Yale Dining Protein Radar",
  dy_all:(d,s)=>`${d[0].toUpperCase()+d.slice(1)} — ${s}. Dishes and colleges below.`,dy_empty:d=>`No fish, shrimp, beef or lamb at the halls open ${d}. Try “Next 7 days”.`,dy_shut:(d,x)=>`Lunch and dinner ${d}: all halls are closed.${x?` Residential halls are closed through ${x}.`:""}`,dy_nomenu:d=>`No menus published yet for ${d}.`,nomenu:"No menu yet",
  all:"All",all_colleges:"All colleges",r_today:"Today",r_tomorrow:"Tomorrow",r_week:"Next 7 days",
  j_menu:"Menu",j_retail:"Retail",j_food:"Free food",j_rep:"Ratings",j_grid:"By college",
- h_menu:"Day by day · lunch vs dinner",today_tag:"today",closed_all:"All closed",closed_one:"Closed",closed_list:"Closed: ",
+ h_menu:"Day by day · lunch vs dinner",today_tag:"today",closed_all:"All closed",closed_one:"Closed",closed_list:"Closed: ",miss_list:"No menu found, check the official site: ",openno_list:"Open, menu not posted: ",
  brk:(w,a,b)=>`${w}: all closed ${a}–${b}`,brk_res:"Residential dining halls",brk_ret:"Retail (Commons, Elm, Ivy, Steep, SOM and others)",brk_t:"Closed for break",hr_adj:"Modified hours: ",hr_go:" (grab and go only)",hr_tr:"Closed to transfers: ",cal_link:"Official calendar",cal_other:"Official notice: ",
  cal_bad:d=>d?`The official calendar couldn't be read this time. Closures are as of ${d}, so please double-check.`:"The official calendar couldn't be read, so closures may be missing. Please double-check.",
  by_ing:"from ingredients",ing:"Main ingredients: ",no_match:"Nothing matches these filters.",
@@ -984,7 +1001,7 @@ en:{name:"English",title:"Yale Dining Protein Radar",
  f_paid:"May cost money",f_host:"Host: ",f_host_none:"not listed",f_limited:"May be restricted",f_aud:"For: ",f_where_none:"See the event page for location",
  f_login:"Sign in to YaleConnect to see the location",f_public:"Open to the public",
  f_empty:(r,wk)=>`No event descriptions ${r} mention food${wk?" — there are far fewer events during breaks":" — try “Next 7 days”"}.`,
- foot:(g,off,all)=>`<p>Data from Yale Hospitality's Nutrislice menus, generated ${g}${off?" (this page used only each meal's main-dish summary, not ingredients)":""}.</p><p>How dishes are sorted: keywords in the dish name (salmon, shrimp, beef, lamb…), and when the name doesn't say, the first couple of ingredients. Plant-based substitutes (vegan, meatless, plant-spired, Impossible, Gardein…) don't count${all?"":"; neither do items served every day (like the burger station)"}. “Unconfirmed” means the name doesn't say which meat; live runs sort these by ingredients.</p><p>“Closed” follows the official Yale Hospitality calendar. A hall with no menu while others have one is also marked Closed. If no hall has a menu yet, it says No menu yet. All dates and times are New Haven time.</p><p>Tap a dish name to see photos on Google Images.</p><p>Menus can change at the last minute; what's on the line wins.</p>`}
+ foot:(g,off,all)=>`<p>Data from Yale Hospitality's Nutrislice menus, generated ${g}${off?" (this page used only each meal's main-dish summary, not ingredients)":""}.</p><p>How dishes are sorted: keywords in the dish name (salmon, shrimp, beef, lamb…), and when the name doesn't say, the first couple of ingredients. Plant-based substitutes (vegan, meatless, plant-spired, Impossible, Gardein…) don't count${all?"":"; neither do items served every day (like the burger station)"}. “Unconfirmed” means the name doesn't say which meat; live runs sort these by ingredients.</p><p>“Closed” follows the official Yale Hospitality calendar. A hall that should be open but has no menu says No menu yet, so check the official site first. All dates and times are New Haven time.</p><p>Tap a dish name to see photos on Google Images.</p><p>Menus can change at the last minute; what's on the line wins.</p>`}
 };
 let lang="zh";
 // 默认中文；?lang=en 链接或者点过切换按钮（会记住）才显示英文
@@ -1180,7 +1197,9 @@ function render(){
       const multi=new Map([...per].filter(([s,l])=>l.length>=2).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])));
       const comboHtml=multi.size?`<div class="combo" title="${esc(t("combo_tip"))}"><div class="ct">${esc(t("combo"))}</div>${[...multi].map(([s,l])=>`<div class="cr">${mapUrl(s)?place(s):`<span class="cn">${esc(short(s))}</span>`}<span class="mx">×${l.length}</span> ${l.map(([n,v])=>`${v.cats.map(k=>ic(k)).join("")}<span class="dl2">${esc(zhOf(n)||n)}</span>`).join(t("dy_sep"))}</div>`).join("")}</div>`:"";
       const schoolH=s=>multi.has(s)?`<span class="multi">${place(s)}<span class="mx">×${multi.get(s).length}</span></span>`:place(s);
-      const shutHtml=shut.length?`<div class="cl"><b>${esc(t("closed_list"))}</b>${shut.map(s=>esc(short(s))).join(" · ")}</div>`:"";
+      const HM=(DATA.meta.hours||{}),miss=s=>!isShut(`${d}|${m}|${s}`)&&(HM.times||{})[`${d}|${m}|${s}`];
+      const lst=(k,l)=>l.length?`<div class="cl"><b>${esc(t(k))}</b>${l.map(s=>esc(short(s))).join(" · ")}</div>`:"";
+      const shutHtml=lst("closed_list",shut.filter(s=>!miss(s)))+lst("miss_list",shut.filter(miss))+lst("openno_list",ms.filter(s=>(HM.nomenu||[]).includes(`${d}|${m}|${s}`)));
       const hrs=hoursHtml(d,m,ms);
       return `<div class="meal"><h3 class="${m}"><span class="mi" aria-hidden="true">${m==="lunch"?"☀️":"🌙"}</span>${MEALn(m)}</h3>${shutHtml}${hrs}${comboHtml}${items.length?items.map(([n,v])=>`<div class="dish"${v.ing?` title="${esc(t("ing")+v.ing)}"`:""}><div class="t">${v.cats.map(tagHtml).join("")}${dishH(n)}</div><div class="s">${v.s.size===DATA.meta.schools.length?`<em>${esc(t("all_colleges"))}</em>`:[...v.s].sort().map(schoolH).join(" · ")}${v.src==="ingredients"?" · "+esc(t("by_ing")):""}</div>${fbRow(n,[...v.s],d,m)}</div>`).join(""):`<div class="none">—</div>`}</div>`;
     }).join("");
@@ -1189,7 +1208,7 @@ function render(){
 
   const schools=st.college?[st.college]:DATA.meta.schools;
   const head=`<thead><tr><th>${esc(t("th_college"))}</th>${days.map(d=>meals.map((m,i)=>`<th class="${i?"":"dn"}">${t("md",pd(d))} ${esc(t("mealShort_"+m))}</th>`).join("")).join("")}</tr></thead>`;
-  const body=schools.map(s=>`<tr><th>${place(s)}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":esc(t(isShut(`${d}|${m}|${s}`)||[...OPEN].some(k=>k.startsWith(`${d}|${m}|`))?"closed_one":"nomenu"))}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));const nd=new Set(rs.map(r=>clean(r.dish))).size;return `<td class="${i?"":"dn"}${nd>=2?" multi":""}" title="${esc(rs.map(r=>clean(r.dish)+(zhOf(r.dish)?" "+zhOf(r.dish):"")).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
+  const body=schools.map(s=>`<tr><th>${place(s)}</th>${days.map(d=>meals.map((m,i)=>{const rs=recs.filter(r=>r.school_name===s&&r.date===d&&r.meal===m);const off=OPEN&&!OPEN.has(`${d}|${m}|${s}`);if(off)return `<td class="${i?"":"dn"}"><span class="cx">${(DATA.meta.meal_schools&&DATA.meta.meal_schools[m]&&!DATA.meta.meal_schools[m].includes(s))?"":esc(t(isShut(`${d}|${m}|${s}`)||!((DATA.meta.hours||{}).times||{})[`${d}|${m}|${s}`]?"closed_one":"nomenu"))}</span></td>`;const ks=[...new Set(rs.flatMap(r=>r.cats))].filter(k=>st.cats.has(k));const nd=new Set(rs.map(r=>clean(r.dish))).size;return `<td class="${i?"":"dn"}${nd>=2?" multi":""}" title="${esc(rs.map(r=>clean(r.dish)+(zhOf(r.dish)?" "+zhOf(r.dish):"")).join("\n"))}">${ks.map(k=>ic(k,"ic cell")).join("")}</td>`}).join("")).join("")}</tr>`).join("");
   $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
   renderRetail();
   renderFood();
