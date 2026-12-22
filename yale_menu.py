@@ -1230,6 +1230,11 @@ function renderFood(){
 }
 
 // 统计哪些功能被点（只记功能名和学院/菜名，不记任何个人信息）
+// 切回页面时，如果打开已超过 30 分钟，就自动更新一次。先确认能连上网再刷新；正在看的时候不刷新
+{const T0=Date.now();let busy=false;
+const fresh=()=>{if(busy||document.visibilityState!=="visible"||Date.now()-T0<18e5||$("#sheet").classList.contains("on"))return;busy=true;
+ fetch(location.pathname,{cache:"reload"}).then(r=>{if(!r.ok)throw 0;try{sessionStorage.setItem("ym-auto","1")}catch(e){}location.reload()}).catch(()=>{setTimeout(()=>{busy=false},6e4)})};
+document.addEventListener("visibilitychange",fresh);addEventListener("pageshow",e=>{if(e.persisted)fresh()})}
 const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:String(title||"").slice(0,80),event:true})}catch(x){}};
 document.addEventListener("click",e=>{
   const a=e.target.closest("a");

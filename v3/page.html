@@ -311,7 +311,7 @@ function eat(){
 // 顶部提示：只在首页。用过旧版的人看到“新版上线”，第一次来的人看到“能做什么”。
 // 最多出现 3 次打开，点 × 立刻不再出现；“新版上线”过了日期也不再出现。预览：/v3/?news=1（老用户）、?news=2（新用户）
 const NEWS_UNTIL="2027-01-31";let newsOn=false,newsOld=true,newsOpen=false;
-try{if(HOME){let [k,n]=(localStorage.getItem("ym-news")||(wasV1?"old:0":"new:0")).split(":");newsOld=k=="old";n=+n||0;newsOn=k!="no"&&n<3&&(!newsOld||TD<=NEWS_UNTIL);if(newsOn)localStorage.setItem("ym-news",k+":"+(n+1))}}catch(e){}
+try{if(HOME){let [k,n]=(localStorage.getItem("ym-news")||(wasV1?"old:0":"new:0")).split(":");newsOld=k=="old";n=+n||0;newsOn=k!="no"&&n<3&&(!newsOld||TD<=NEWS_UNTIL);const au=sessionStorage.getItem("ym-auto");sessionStorage.removeItem("ym-auto");if(newsOn&&!au)localStorage.setItem("ym-news",k+":"+(n+1))}}catch(e){}
 {const n=QS.get("news");if(n){newsOn=true;newsOld=n!="2"}}
 function news(){$("#oldv").href=OLD;const n=$("#news");n.hidden=!newsOn;if(!newsOn)return;
  n.innerHTML=`<div class="in"><span>${t(newsOld?"news":"newsn")}</span><button id="newsm" aria-expanded="${newsOpen}" aria-controls="newsl">${t(newsOpen?"opless":newsOld?"newsm":"newsmn")}</button><button id="newsx" aria-label="${t("newsx")}">×</button></div>`+(newsOpen?`<div class="in" id="newsl"><ul>${t("newsl").map(([h,x])=>`<li><b>${h}</b>${x}</li>`).join("")}</ul>${newsOld||!HOME?`<p>${t("newsk")} <a href="${OLD}">${t("newsold")}</a></p>`:""}</div>`:"")}
@@ -364,6 +364,11 @@ $("#pos").addEventListener("change",e=>{setPos(e.target.value)});
 $("#wcol").addEventListener("change",e=>{st.wcol=e.target.value;save();rest()});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;save();hits()});
 document.addEventListener("click",e=>{const a=e.target.closest("#newsl a");if(!a||!a.getAttribute("href").startsWith("#"))return;newsOpen=false;news();const g=a.dataset.go;if(g){e.preventDefault();if(location.hash&&location.hash!="#eat"){history.pushState(null,"","#eat");route()}const el=g=="pos"?$("#pos"):$("#cats button");el.scrollIntoView({block:"center"});el.focus({preventScroll:true})}});
+// 切回页面时，如果打开已超过 30 分钟，就自动更新一次。先确认能连上网再刷新；正在看的时候不刷新
+{const T0=Date.now();let busy=false;
+const fresh=()=>{if(busy||document.visibilityState!=="visible"||Date.now()-T0<18e5)return;busy=true;
+ fetch(location.pathname,{cache:"reload"}).then(r=>{if(!r.ok)throw 0;try{sessionStorage.setItem("ym-auto","1")}catch(e){}location.reload()}).catch(()=>{setTimeout(()=>{busy=false},6e4)})};
+document.addEventListener("visibilitychange",fresh);addEventListener("pageshow",e=>{if(e.persisted)fresh()})}
 addEventListener("hashchange",()=>{st.col="";route()});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&st.col)document.querySelector("#card .x")?.click()});
 let lw=0;const ro=new ResizeObserver(()=>{const w=$("#map").clientWidth;if(w&&w!=lw){lw=w;eat()}});ro.observe($("#map"));
