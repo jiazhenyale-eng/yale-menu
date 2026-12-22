@@ -1,0 +1,15 @@
+name: probe
+on: { push: { branches: [probe-cal] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir o && cd o
+          B=https://hospitality.yale.edu
+          g(){ curl -sSL -m 40 -A "yale-menu (github.com/jiazhenyale-eng/yale-menu)" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2"; }
+          g cal.html $B/calendar; g list.html $B/calendar/calendar-list; g jan.html "$B/calendar?calendar_timestamp=1798779600"
+          i=0; for u in $(grep -oh 'href="/hours-locations/20[0-9-]*[^"]*"' cal.html list.html | cut -d'"' -f2 | sort -u | grep -E '2026-12-(1[0-9]|2|3)|2027'); do i=$((i+1)); g "e$i.html" "$B$u"; done
+          git init -q -b probe-out && git add -A && git -c user.name=a -c user.email=a@users.noreply.github.com commit -qm out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out
