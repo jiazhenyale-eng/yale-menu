@@ -3,6 +3,7 @@
 import json, os, re, sys
 
 src, out = sys.argv[1:3]
+pagefile = sys.argv[3] if len(sys.argv) > 3 else "page.html"   # V3 用 ../v3/page.html
 here = os.path.dirname(os.path.abspath(__file__))
 h = open(src, encoding="utf-8").read()
 i = h.index("const DATA=") + len("const DATA=")
@@ -26,7 +27,7 @@ POS = {"Pauli Murray College": (41.31572, -72.92569), "Benjamin Franklin College
 places = m.get("places") or {}
 for k, (la, ln) in POS.items():
     places.setdefault(k, {"address": ""}).update(lat=la, lng=ln)
-places["Caf\u00e9 Med"] = dict(address="367 Cedar Street, New Haven, CT, USA", lat=41.3029, lng=-72.9341)
+places["Caf\u00e9 Med"] = dict(address="367 Cedar Street, New Haven, CT, USA", lat=41.30439, lng=-72.93409)
 
 recs = [dict(d=r["date"], m=r["meal"], s=r["school_name"], n=clean(r["dish"]), c=r["cats"]) for r in d["recs"]]
 recs.sort(key=lambda r: (r["d"], r["m"] != "lunch"))
@@ -35,11 +36,11 @@ o = dict(generated=m["generated"], dates=m["dates"], schools=m["schools"], halls
          fb={k: [v["up"], v["down"]] for k, v in (d.get("fb") or {}).items()}, recs=recs)
 a = h.index("const ICON=") + len("const ICON=")
 icon = h[a:h.index("};", a) + 1]
-page = open(os.path.join(here, "page.html"), encoding="utf-8").read()
+page = open(os.path.join(here, pagefile), encoding="utf-8").read()
 for mark, val in (("/*DATA*/null", json.dumps(o, ensure_ascii=False).replace("</", "<\\/")), ("/*ICON*/null", icon),
                   ("/*MAP*/null", open(os.path.join(here, "map.json"), encoding="utf-8").read())):
     assert page.count(mark) == 1, mark
     page = page.replace(mark, val)
 os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
 open(out, "w", encoding="utf-8").write(page)
-print("V2:", out, len(page), "bytes,", len(recs), "records")
+print("page:", out, len(page), "bytes,", len(recs), "records")
