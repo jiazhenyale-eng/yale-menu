@@ -617,7 +617,7 @@ def main():
     if not a.offline:
         import yale_hours
         today = ny_now().date()
-        last = max([dt.date.fromisoformat(d) for d in dates] + [today])
+        last = max([dt.date.fromisoformat(d) for d in dates] + [today + dt.timedelta(days=8)])
         hours = yale_hours.get_hours(today, last)
         shut = set(hours["closed"])
         stale = {k for k in open_keys if k in shut}

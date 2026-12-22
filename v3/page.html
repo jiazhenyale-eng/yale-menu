@@ -191,7 +191,7 @@ const tgt=(app=mapApp())=>app=="apple"&&IOS?"":' target="_blank" rel="noopener"'
 const anyOpen=(d,m)=>D.halls[m].some(s=>open.has(`${d}|${m}|${s}`)),CLO=new Set((D.hours||{}).closed||[]);
 const calShut=(d,m)=>D.halls[m].filter(s=>/College$/.test(s)).every(s=>CLO.has(`${d}|${m}|${s}`));
 const lab=(d,m)=>anyOpen(d,m)?"":t(calShut(d,m)?"shut":"nomenu");
-const W=(x=>x.length?x:D.dates)(D.dates.filter(d=>d>TD||d==TD&&now.getHours()<20)).slice(0,7),MEALS=[];
+const W=[...Array(7)].map((_,i)=>iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i+(now.getHours()<20?0:1)))),MEALS=[];
 for(const d of W){const ms=["lunch","dinner"].filter(m=>!(d==TD&&m=="lunch"&&now.getHours()>=14));if(ms.length>1&&!ms.some(m=>anyOpen(d,m)))MEALS.push([d,"lunch","all"]);else ms.forEach(m=>MEALS.push([d,m]))}
 const HR=D.hours||{},hn=c=>{const v=(HR.notes||{})[`${cur[0]}|${cur[1]}|${c}`];return v?v.split("|")[0]+(v.includes("|")?t("gg"):""):""},trf=c=>(HR.transfers||[]).includes(`${cur[0]}|${cur[1]}|${c}`);
 const HT=HR.times||{},NOW=now.getHours()*60+now.getMinutes(),WIN={lunch:[690,810],dinner:[1020,1170]};
@@ -213,7 +213,9 @@ function cal(){const a=[],lk=(u,x)=>`<a href="${esc(u)}" target="_blank" rel="no
  (HR.notices||[]).filter(n=>n.to>=TD).forEach(n=>a.push(esc(t("noti"))+lk(n.url,n.title)));
  if(a.length)a.push(lk(HR.url||"https://hospitality.yale.edu/calendar",t("call")));$("#cal").innerHTML=a.join("<br>")}
 const up=new Set(MEALS.map(x=>x.join("|"))),REC=D.recs.filter(r=>up.has(r.d+"|"+r.m));
-let cur=MEALS[0];
+// 今天的午餐如果各家都已经结束，就直接打开晚餐
+const over=([d,m])=>{const T0=(D.hours||{}).times||{},e=D.halls[m].filter(s=>open.has(`${d}|${m}|${s}`)).map(s=>(T0[`${d}|${m}|${s}`]||[0,1440])[1]);return d==TD&&e.length>0&&Math.max(...e)<=now.getHours()*60+now.getMinutes()};
+let cur=MEALS.find(x=>!over(x))||MEALS[0];
 const eats=r=>!r.c.some(k=>st.no.includes(k));
 // 自己的评价：任何一家说过好吃就算好吃，否则有踩雷记录才算踩雷
 const mine=n=>{const v=Object.keys(st.votes).filter(k=>k.endsWith("|"+n.toLowerCase())).map(k=>st.votes[k]);return v.includes("up")?"up":v.includes("down")?"down":""};
