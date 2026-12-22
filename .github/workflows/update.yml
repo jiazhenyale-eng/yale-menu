@@ -41,6 +41,8 @@ jobs:
       - name: 生成 V3 测试版（失败也不影响旧版）
         continue-on-error: true
         run: python3 v2/build_v2.py site/index.html site/v3/index.html ../v3/page.html
+      - name: 决定首页版本（看 homepage.txt）
+        run: python3 publish.py site
       - name: 保存一份网页到 snapshot 分支（仅手动勾选时）
         if: github.event_name == 'workflow_dispatch' && inputs.snapshot
         run: |

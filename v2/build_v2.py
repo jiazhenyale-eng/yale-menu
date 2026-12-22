@@ -33,7 +33,7 @@ recs = [dict(d=r["date"], m=r["meal"], s=r["school_name"], n=clean(r["dish"]), c
 recs.sort(key=lambda r: (r["d"], r["m"] != "lunch"))
 o = dict(generated=m["generated"], dates=m["dates"], schools=m["schools"], halls=m["meal_schools"], open=m["open"],
          places=places, hours=m.get("hours") or {}, menus=m.get("menus") or {}, zh=d.get("zh") or {}, events=d.get("events") or [], retail=d.get("retail") or [], form=d["form"],
-         fb={k: [v["up"], v["down"]] for k, v in (d.get("fb") or {}).items()}, recs=recs)
+         rep=d.get("fbcol") or [], fb={k: [v["up"], v["down"]] for k, v in (d.get("fb") or {}).items()}, recs=recs)
 a = h.index("const ICON=") + len("const ICON=")
 icon = h[a:h.index("};", a) + 1]
 page = open(os.path.join(here, pagefile), encoding="utf-8").read()
