@@ -35,6 +35,9 @@ jobs:
         run: |
           mkdir -p site
           python3 yale_menu.py --weeks 2 --out site/index.html --json site/menu.json
+      - name: 生成 V2 测试版（失败也不影响旧版）
+        continue-on-error: true
+        run: python3 v2/build_v2.py site/index.html site/v2/index.html
       - name: 保存一份网页到 snapshot 分支（仅手动勾选时）
         if: github.event_name == 'workflow_dispatch' && inputs.snapshot
         run: |
