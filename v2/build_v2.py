@@ -31,7 +31,7 @@ places["Caf\u00e9 Med"] = dict(address="367 Cedar Street, New Haven, CT, USA", l
 recs = [dict(d=r["date"], m=r["meal"], s=r["school_name"], n=clean(r["dish"]), c=r["cats"]) for r in d["recs"]]
 recs.sort(key=lambda r: (r["d"], r["m"] != "lunch"))
 o = dict(generated=m["generated"], dates=m["dates"], schools=m["schools"], halls=m["meal_schools"], open=m["open"],
-         places=places, zh=d.get("zh") or {}, events=d.get("events") or [], retail=d.get("retail") or [], form=d["form"],
+         places=places, hours=m.get("hours") or {}, zh=d.get("zh") or {}, events=d.get("events") or [], retail=d.get("retail") or [], form=d["form"],
          fb={k: [v["up"], v["down"]] for k, v in (d.get("fb") or {}).items()}, recs=recs)
 a = h.index("const ICON=") + len("const ICON=")
 icon = h[a:h.index("};", a) + 1]
